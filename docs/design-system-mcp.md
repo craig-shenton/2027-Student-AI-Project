@@ -1,33 +1,40 @@
-# GOV.UK Design System MCP in Codex
+# GOV.UK Design System MCP
 
-Ticket 007 connects Codex to the existing [GOV.UK Design System MCP server](https://github.com/rbeatt/govuk-design-system-mcp). Use it to look up the guidance for a component, pattern or style while working on a ticket.
+The harness uses the existing [GOV.UK Design System MCP server](https://github.com/rbeatt/govuk-design-system-mcp) to retrieve component, pattern and style guidance. A shared launcher starts the server over MCP standard input and output (stdio). Each client registers the same command using its own configuration format.
 
-## Start a session
+## Register the server
 
-1. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and verify that `uvx --version` runs in the same environment as Codex. The server needs network access to install its package and read public documentation from the GOV.UK Design System repository.
-2. Open a fresh Codex session in the project root and trust the project so Codex reads `.codex/config.toml`.
-3. Run `codex mcp get govuk-design-system` from the project root to confirm the registration. This checks configuration. The lookup below also checks that the server runs and can reach its source.
+1. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and confirm `uv --version` works in the client's environment. If the client cannot find it, use the absolute path to `uv` as the command.
+2. Add a local stdio server called `govuk-design-system`. Set the command to `uv` and supply the arguments below. Replace the example path with the absolute path to the launcher in your checkout, so it works from any client working directory.
+3. Restart the client and check that the server exposes `get_component_guidance` and `get_pattern`. The server needs network access to install its pinned package and retrieve public GOV.UK documentation.
 
-The repository pins `govuk-design-system-mcp==0.1.1`. That release imports `data_fetcher` as a top-level module even though it is installed inside the package. The project launch command uses `uvx` and adds the installed package directory to Python's import path before calling the upstream server's entry point.
+For clients with an `mcpServers` JSON configuration:
+
+```json
+{
+  "mcpServers": {
+    "govuk-design-system": {
+      "command": "uv",
+      "args": ["run", "--script", "/absolute/path/to/project/scripts/govuk-design-system-mcp.py"]
+    }
+  }
+}
+```
+
+The included `.codex/config.toml` is a project adapter for Codex. It runs the same launcher from the project root. Clients configured to use a remote HTTP MCP URL need a separately hosted server.
+
+The [launcher](../scripts/govuk-design-system-mcp.py) pins `govuk-design-system-mcp==0.1.1` and fixes that release's import of its sibling `data_fetcher` module before starting the upstream server. Client configuration only needs the command and arguments.
 
 ## Demonstrate the lookup
 
-In Codex, ask:
+In a fresh project session, ask:
 
 > Use the govuk-design-system MCP tool get_component_guidance with name error-summary. Show what happens after validation fails and where the summary links point. Give the source.
 
-Approve the read-only guidance call if prompted. For a non-interactive CLI demo, approve just this tool for the session:
-
-```sh
-codex exec --ephemeral --sandbox read-only \
-  -c 'mcp_servers.govuk-design-system.tools.get_component_guidance.approval_mode="approve"' \
-  'Call govuk-design-system get_component_guidance with name error-summary. Summarize the returned guidance and give its source.'
-```
-
-A successful run logs `govuk-design-system/get_component_guidance (completed)`. The verified lookup returned guidance to move keyboard focus to the error summary and link each error to the relevant field or first applicable control in a group. The upstream source is [Error summary guidance](https://github.com/alphagov/govuk-design-system/blob/main/src/components/error-summary/index.md), published as [Error summary](https://design-system.service.gov.uk/components/error-summary/).
+Approve the read-only guidance call if prompted. Look for a completed tool call and a result that describes where keyboard focus moves and where each error link points. The guidance is published as [Error summary](https://design-system.service.gov.uk/components/error-summary/).
 
 ## Use it during a feature task
 
-Start a fresh project session and assign a form task in ordinary language. For example, ask “Plan a separate telephone number question after email. Show the GOV.UK guidance and installed macro you would use. Keep this a plan.”
+Start a fresh project session and ask “Plan a separate telephone number question after email. Show the GOV.UK guidance and installed macro you would use. Keep this a plan.”
 
-The project instructions trigger [the component workflow](../.agents/skills/govuk-component-workflow/SKILL.md). It asks the agent to retrieve the phone numbers pattern and text input guidance through MCP, then inspect the installed macro options and fixtures. In an implementation task, the agent uses those findings before editing and reports them with the results. Approve the read-only MCP calls if prompted.
+In a client that loads the repository's instructions, the [component workflow](../.agents/skills/govuk-component-workflow/SKILL.md) asks the agent to retrieve the phone numbers pattern and text input guidance through MCP, then inspect the installed macro options and fixtures. If your client loads project instructions differently, add that workflow using the client's supported mechanism.
