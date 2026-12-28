@@ -12,11 +12,14 @@
     "start": "node app/server.js",
     "test": "node --test",
     "test:browser": "playwright test submission.spec.js",
-    "test:a11y": "playwright test telephone-accessibility.spec.js"
+    "test:a11y": "playwright test telephone-accessibility.spec.js",
+    "lint:css": "stylelint \"app/**/*.css\" --allow-empty-input"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@playwright/mcp": "0.0.88",
-    "@playwright/test": "1.66.1"
+    "@playwright/test": "1.66.1",
+    "stylelint": "17.16.0",
+    "stylelint-config-gds": "3.0.0"
   }
 }
