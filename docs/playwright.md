@@ -1,0 +1,48 @@
+# Browser checks for the demo
+
+From the project root, run:
+
+```sh
+npm ci
+npx playwright install chromium
+```
+
+Both browser checks use that Chromium installation. On Linux, use `npx playwright install --with-deps chromium` if the system browser libraries are missing.
+
+## Inspect a live page through MCP
+
+Start the demo with `npm start` and open a fresh project session after registering the `playwright` MCP server. The project adapter is already configured in `.codex/config.toml`. For a different client with local stdio support, register this command with your actual checkout path:
+
+```sh
+node /absolute/path/to/project/scripts/playwright-mcp.mjs
+```
+
+The launcher uses an isolated, headless browser profile and configures the demo origin `http://127.0.0.1:3000`. Confirm the session shows browser navigation and snapshot tools. Approve the browser calls if your client prompts for permission.
+
+Try this prompt:
+
+> Open http://127.0.0.1:3000/ through Playwright MCP. Select Start, then submit the name page with both fields blank. Show the error summary and follow its First name link. Report what the browser actually shows.
+
+## Run the saved journey check
+
+```sh
+npm run test:browser
+```
+
+This command starts its own server on a temporary local port and points `DATABASE_PATH` at a temporary SQLite file. It checks review, confirmation and the saved timestamp in the submissions list, then removes its test server and database. It runs independently of the live demo and the MCP connection. Run `npm test` separately for the existing HTTP tests.
+
+## Review evidence
+
+The demonstration above was run through the configured Playwright MCP server. The browser reached the heading **What is your name?** and returned this fragment after the blank submission:
+
+```text
+- heading "There is a problem" [level=2]
+  - link "Enter your first name":
+    - /url: "#firstName"
+  - link "Enter your last name":
+    - /url: "#lastName"
+```
+
+After the first link was selected, the browser returned `{"hash":"#firstName","focused":"firstName"}`. The demonstration stopped on the error page without saving a submission.
+
+The standalone Chromium check passed, including the saved entry and its UTC timestamp. The normal demo database files had identical checksums before and after the automated tests.

@@ -21,3 +21,7 @@ Open [the introduction page](http://127.0.0.1:3000/). The app stores drafts and 
 This starter collects a first and last name, UK postal address and email on separate pages. Users can review and edit their answers before submitting. Successful submissions receive a confirmation number and appear in the submissions list with a UTC timestamp.
 
 Use the same starter revision for each agent run. Build the harness separately, then compare how an agent implements the same new feature with and without the harness. Keep the scoring rubric outside the agent's checkout.
+
+## Browser checks
+
+See [Browser checks for the demo](docs/playwright.md) for the live MCP inspection and the standalone journey test.

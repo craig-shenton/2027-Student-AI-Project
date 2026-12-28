@@ -19,12 +19,13 @@
         { text: submission.name },
         { html: address },
         { text: submission.email },
+        { text: submission.telephone or "Not provided" },
         { html: time }
       ]) %}
     {% endfor %}
     {{ govukTable({
       firstCellIsHeader: true,
-      head: [{ text: "Name" }, { text: "Postal address" }, { text: "Email" }, { text: "Submitted (UTC)" }],
+      head: [{ text: "Name" }, { text: "Postal address" }, { text: "Email" }, { text: "Telephone number" }, { text: "Submitted (UTC)" }],
       rows: rows
     }) }}
   {% else %}

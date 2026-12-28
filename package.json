@@ -10,6 +10,11 @@
   },
   "scripts": {
     "start": "node app/server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/mcp": "0.0.88",
+    "@playwright/test": "1.66.1"
   }
 }

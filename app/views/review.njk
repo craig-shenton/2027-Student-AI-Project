@@ -8,7 +8,7 @@
   <h1 class="govuk-heading-xl">Check your answers</h1>
   {% set rows = [] %}
   {% for question in questions %}
-    {% set answer %}{% for line in draft[question.field].split("\n") %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}{% endset %}
+    {% set answer %}{% for line in (draft[question.field] or "Not provided").split("\n") %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}{% endset %}
     {% set unused = rows.push({
       key: { text: question.summary },
       value: { html: answer },

@@ -1,3 +1,7 @@
 [mcp_servers.govuk-design-system]
 command = "uv"
 args = ["run", "--script", "scripts/govuk-design-system-mcp.py"]
+
+[mcp_servers.playwright]
+command = "node"
+args = ["scripts/playwright-mcp.mjs"]
