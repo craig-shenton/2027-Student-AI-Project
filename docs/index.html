@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+  <head>
+    <meta charset="utf-8">
+    <title>Keeping AI-generated services maintainable – AI harness guide</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#1d70b8">
+<link rel="stylesheet" href="frontend.min.css">
+<link rel="stylesheet" href="guide.css">
+  </head>
+  <body class="govuk-template__body">
+        <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+<header>
+  <section aria-label="Service information"
+class="govuk-service-navigation govuk-service-navigation--inverse"
+data-module="govuk-service-navigation"
+>
+  <div class="govuk-width-container">
+    <div class="govuk-service-navigation__container">
+        <span class="govuk-service-navigation__service-name">
+            <a href="index.html" class="govuk-service-navigation__link">
+              DEMO
+            </a>
+        </span>
+        <nav aria-label="Menu" class="govuk-service-navigation__wrapper">
+          <ul class="govuk-service-navigation__list" id="navigation" >
+              <li class="govuk-service-navigation__item">
+                  <a class="govuk-service-navigation__link" href="index.html">
+                AI harness guide
+                  </a>
+              </li>
+              <li class="govuk-service-navigation__item">
+                  <a class="govuk-service-navigation__link" href="https://github.com/craig-shenton/2027-Student-AI-Project">
+                GitHub repository
+                  </a>
+              </li>
+            </ul>
+        </nav>
+    </div>
+    </div>
+  </section>
+</header>
+      <div class="govuk-width-container">
+        <main class="govuk-main-wrapper" id="main-content">
+<div class="govuk-grid-row">
+  <nav class="govuk-grid-column-one-third" aria-label="Guide chapters">
+    <p class="govuk-heading-s">In this guide</p>
+    <ol class="govuk-list chapters">
+      <li><a class="govuk-link" href="index.html" aria-current="page">Project overview</a></li>
+      <li><a class="govuk-link" href="gds.html">GDS and GOV.UK Frontend</a></li>
+      <li><a class="govuk-link" href="harness.html">What a harness does</a></li>
+      <li><a class="govuk-link" href="feature.html">Reuse in practice</a></li>
+      <li><a class="govuk-link" href="validation.html">What to validate</a></li>
+      <li><a class="govuk-link" href="experiment.html">Student experiment</a></li>
+      <li><a class="govuk-link" href="setup.html">Set up the demo</a></li>
+      <li><a class="govuk-link" href="tools.html">Connect the tools</a></li>
+      <li><a class="govuk-link" href="checks.html">Run validation</a></li>
+      <li><a class="govuk-link" href="review.html">Review a PR</a></li>
+    </ol>
+  </nav>
+  <article class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">Part 1 of 10</span>
+    <h1 class="govuk-heading-xl">Keeping AI-generated services maintainable</h1>
+    <p class="govuk-body-l">How can a team use AI to add features to a service for months or years without accumulating its own versions of components that GOV.UK Frontend already maintains?</p>
+<p class="govuk-body">New to government digital services? Start with <a class="govuk-link" href="gds.html">GDS, the Design System and GOV.UK Frontend</a>.</p>
+<h2 class="govuk-heading-l">The problem appears over several changes</h2>
+<p class="govuk-body">Imagine three developers asking a coding agent to extend the same service. The first asks for an address page. The agent uses an existing template. The next asks for a search box. The agent writes the input and button in HTML and copies the GOV.UK classes. The third asks for a new form and the agent copies the search box because it is the most recent example in the repository.</p>
+<p class="govuk-body">All three changes could pass a demonstration. Now the team has two ways to build a text input. When it needs to change how errors are announced, someone must find both implementations, understand why they differ and decide what to update. The next agent may copy either one.</p>
+<p class="govuk-body">That extra work is one way <strong>technical debt</strong> builds up. Every avoidable copy gives the team another place to investigate when guidance changes, an accessibility defect is found or the shared library is upgraded.</p>
+<h2 class="govuk-heading-l">The project aim</h2>
+<blockquote class="govuk-inset-text">Make it easy for an AI agent to find and reuse the engineering decisions a team has already made. Make departures from those decisions visible to the person reviewing the change.</blockquote>
+<p class="govuk-body">We use GOV.UK Frontend because it gives us a concrete way to study reuse. The package supplies maintained components. The application already has a way of assembling them into pages. We can inspect which implementation the agent used and then see how much work a later change requires.</p>
+<h2 class="govuk-heading-l">What students build</h2>
+<p class="govuk-body">Students start with a working, fictional service. They build an <strong>agent harness</strong> around it. A harness is the set of instructions, tools, checks and review steps that shape how a coding agent works. Students then ask the agent to extend the service in a series of small changes.</p>
+<p class="govuk-body">We want to find out whether the harness helps the agent keep using the shared code, introduces fewer unnecessary dependencies and reduces the effort to maintain the service. Those are hypotheses to test. A successful run of the demo establishes that the tools work together.</p>
+<h2 class="govuk-heading-l">How to read this guide</h2>
+<ul class="govuk-list govuk-list--bullet"><li><strong>To understand the project</strong>, read <a class="govuk-link" href="harness.html">what a harness does</a> and <a class="govuk-link" href="feature.html">how reuse works in this codebase</a>.</li><li><strong>To design the study</strong>, start with <a class="govuk-link" href="validation.html">what to validate</a> and <a class="govuk-link" href="experiment.html">how to measure technical debt</a>.</li><li><strong>To try the working example</strong>, go to <a class="govuk-link" href="setup.html">setup</a>. The last four chapters are practical instructions.</li></ul>
+<figure><a class="govuk-link" href="images/start.png"><img src="images/start.png" alt="Submit your details page with a DEMO header, Start button and submissions link"></a><figcaption class="govuk-body-s">The starter service gives every student the same small codebase to extend. Its purpose is to make the effects of successive changes easy to observe.</figcaption></figure>
+    <nav class="govuk-pagination govuk-pagination--block" aria-label="Pagination">
+  <div class="govuk-pagination__next">
+    <a class="govuk-link govuk-pagination__link" href="gds.html" rel="next">
+      <svg class="govuk-pagination__icon govuk-pagination__icon--next" xmlns="http://www.w3.org/2000/svg" height="13" width="15" aria-hidden="true" focusable="false" viewBox="0 0 15 13">
+        <path d="m8.107-0.0078125-1.4136 1.414 4.2926 4.293h-12.986v2h12.896l-4.1855 3.9766 1.377 1.4492 6.7441-6.4062-6.7246-6.7266z"></path>
+      </svg>
+      <span class="govuk-pagination__link-title">
+        Next<span class="govuk-visually-hidden"> page</span>
+      </span>
+      <span class="govuk-visually-hidden">:</span>
+      <span class="govuk-pagination__link-label">GDS and GOV.UK Frontend</span>
+    </a>
+  </div>
+</nav>
+  </article>
+</div>
+        </main>
+      </div>
+<footer class="govuk-template__footer guide-footer"><div class="govuk-width-container"><p class="govuk-body-s">Student AI project · Fictional service using <a class="govuk-link" href="https://design-system.service.gov.uk/">GOV.UK Frontend</a></p></div></footer>
+  </body>
+</html>

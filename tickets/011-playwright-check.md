@@ -1,6 +1,6 @@
 # 011 · Add one repeatable Playwright journey check
 
-**Status** Ready for review
+**Status** Delivered
 
 **Deliver together with** [010 · Connect Playwright MCP](010-playwright-mcp.md)
 

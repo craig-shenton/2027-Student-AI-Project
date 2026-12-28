@@ -1,7 +1,6 @@
 # 002 · Build a generic submission journey
 
-**Status** Ready for review  
-**Owner** Codex
+**Status** Delivered
 
 ## Scope
 

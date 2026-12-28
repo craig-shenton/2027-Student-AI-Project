@@ -1,0 +1,122 @@
+.chapters li {
+  margin: 0;
+}
+
+.chapters a {
+  display: block;
+  padding: 8px 12px;
+  border-left: 4px solid #b1b4b6;
+  text-decoration: none;
+}
+
+.chapters a:hover {
+  text-decoration: underline;
+}
+
+.chapters a[aria-current] {
+  border-left-color: #1d70b8;
+  background: #eaf4ff;
+  color: #0b0c0c;
+  font-weight: bold;
+}
+
+.chapters a:focus {
+  background: #ffdd00;
+  color: #0b0c0c;
+}
+
+article {
+  overflow-wrap: anywhere;
+}
+
+article h2 {
+  margin-top: 40px;
+}
+
+article h3 {
+  margin-top: 30px;
+}
+
+code {
+  padding: 1px 3px;
+  background: #f3f2f1;
+  font-family: monospace;
+  font-size: 0.92em;
+}
+
+pre {
+  margin: 20px 0 30px;
+  padding: 18px;
+  border-left: 5px solid #1d70b8;
+  background: #132f47;
+  color: #ffffff;
+  font: 16px/1.55 monospace;
+  white-space: pre-wrap;
+}
+
+pre code {
+  padding: 0;
+  background: transparent;
+  font-size: inherit;
+}
+
+figure {
+  margin: 25px 0;
+}
+
+figure img {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  border: 1px solid #b1b4b6;
+}
+
+figure a:focus img {
+  outline: 4px solid #ffdd00;
+}
+
+figcaption {
+  margin-top: 10px;
+}
+
+.govuk-pagination {
+  margin-top: 45px;
+}
+
+.guide-footer {
+  padding: 30px 0;
+  border-top: 5px solid #1d70b8;
+  background: #f4f8fb;
+}
+
+@media (min-width: 800px) {
+  .govuk-grid-row > nav {
+    position: sticky;
+    top: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .chapters {
+    margin-bottom: 30px;
+  }
+
+  .chapters a {
+    padding: 5px 10px;
+  }
+}
+
+@media print {
+  header, nav, footer {
+    display: none;
+  }
+
+  pre {
+    color: #0b0c0c;
+    background: #ffffff;
+  }
+
+  article.govuk-grid-column-two-thirds {
+    width: 100%;
+  }
+}

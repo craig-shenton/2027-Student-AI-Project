@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+  <head>
+    <meta charset="utf-8">
+    <title>One component, many pages – AI harness guide</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#1d70b8">
+<link rel="stylesheet" href="frontend.min.css">
+<link rel="stylesheet" href="guide.css">
+  </head>
+  <body class="govuk-template__body">
+        <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+<header>
+  <section aria-label="Service information"
+class="govuk-service-navigation govuk-service-navigation--inverse"
+data-module="govuk-service-navigation"
+>
+  <div class="govuk-width-container">
+    <div class="govuk-service-navigation__container">
+        <span class="govuk-service-navigation__service-name">
+            <a href="index.html" class="govuk-service-navigation__link">
+              DEMO
+            </a>
+        </span>
+        <nav aria-label="Menu" class="govuk-service-navigation__wrapper">
+          <ul class="govuk-service-navigation__list" id="navigation" >
+              <li class="govuk-service-navigation__item">
+                  <a class="govuk-service-navigation__link" href="index.html">
+                AI harness guide
+                  </a>
+              </li>
+              <li class="govuk-service-navigation__item">
+                  <a class="govuk-service-navigation__link" href="https://github.com/craig-shenton/2027-Student-AI-Project">
+                GitHub repository
+                  </a>
+              </li>
+            </ul>
+        </nav>
+    </div>
+    </div>
+  </section>
+</header>
+      <div class="govuk-width-container">
+        <main class="govuk-main-wrapper" id="main-content">
+<div class="govuk-grid-row">
+  <nav class="govuk-grid-column-one-third" aria-label="Guide chapters">
+    <p class="govuk-heading-s">In this guide</p>
+    <ol class="govuk-list chapters">
+      <li><a class="govuk-link" href="index.html">Project overview</a></li>
+      <li><a class="govuk-link" href="gds.html">GDS and GOV.UK Frontend</a></li>
+      <li><a class="govuk-link" href="harness.html">What a harness does</a></li>
+      <li><a class="govuk-link" href="feature.html" aria-current="page">Reuse in practice</a></li>
+      <li><a class="govuk-link" href="validation.html">What to validate</a></li>
+      <li><a class="govuk-link" href="experiment.html">Student experiment</a></li>
+      <li><a class="govuk-link" href="setup.html">Set up the demo</a></li>
+      <li><a class="govuk-link" href="tools.html">Connect the tools</a></li>
+      <li><a class="govuk-link" href="checks.html">Run validation</a></li>
+      <li><a class="govuk-link" href="review.html">Review a PR</a></li>
+    </ol>
+  </nav>
+  <article class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">Part 4 of 10</span>
+    <h1 class="govuk-heading-xl">One component, many pages</h1>
+    <p class="govuk-body-l">The GOV.UK Design System explains when to use a component. GOV.UK Frontend supplies its implementation. The application decides how that implementation fits into a particular service.</p>
+<h2 class="govuk-heading-l">Two buttons that look the same</h2>
+<p class="govuk-body">Consider the Continue button on a question page. One way to create it is to write the markup directly.</p>
+<pre><code>&lt;button type=&quot;submit&quot; class=&quot;govuk-button&quot;&gt;
+  Continue
+&lt;/button&gt;</code></pre>
+<p class="govuk-body">The stylesheet can give this button a familiar appearance. The application now owns the markup. A developer who copies this example to another page takes another copy of those decisions.</p>
+<p class="govuk-body">This project uses the Nunjucks macro supplied with the installed package. A macro is a reusable template function. The page supplies the text and the function builds the component.</p>
+<pre><code>{% from &quot;govuk/components/button/macro.njk&quot; import govukButton %}
+{{ govukButton({ text: &quot;Continue&quot; }) }}</code></pre>
+<p class="govuk-body">When the team upgrades the package, pages using the macro receive its updated markup when rendered. The team still needs to review the release and check its journeys. Locally copied markup requires separate inspection. Preferring the macro is this project's engineering policy.</p>
+<h2 class="govuk-heading-l">Reuse happens at two levels</h2>
+<p class="govuk-body"><strong>The package owns the component.</strong> It handles the details of how an input, label, hint and error are joined together. <strong>The service owns the journey.</strong> It decides what information to collect, whether an answer is optional and where the user goes next.</p>
+<p class="govuk-body">The project also reuses its own code. In <code>app/routes/index.js</code>, the name, address, email and telephone questions describe their fields. They all reach <code>app/views/question.njk</code>. This is the existing email configuration.</p>
+<pre><code>{
+  field: &#x27;email&#x27;,
+  label: &#x27;What is your email address?&#x27;,
+  summary: &#x27;Email address&#x27;,
+  inputs: [
+    { id: &#x27;email&#x27;, label: &#x27;Email address&#x27;,
+      autocomplete: &#x27;email&#x27;, type: &#x27;email&#x27;, max: 254 }
+  ]
+}</code></pre>
+<p class="govuk-body">The shared template passes those options to <code>govukInput</code>. On review, <code>app/views/review.njk</code> loops over the questions and renders <code>govukSummaryList</code>. The answers change from page to page while the rendering logic stays in one place.</p>
+<figure><a class="govuk-link" href="images/review.png"><img src="images/review.png" alt="Check your answers with name, postal address, email, telephone number and Change links"></a><figcaption class="govuk-body-s">One summary list renders all four answers. A change to how the service presents Change links can be made in the shared review template.</figcaption></figure>
+<h2 class="govuk-heading-l">What the telephone change taught us</h2>
+<p class="govuk-body">The worked example added a question after email. The input could use the existing template with <code>type="tel"</code> and <code>autocomplete="tel"</code>. The team still needed service-specific validation, storage and a decision about blank answers. The browser checks established that a correction survives review and submission.</p>
+<p class="govuk-body">The submissions table has an explicit list of columns, so adding the number there required another edit. That is worth discussing. If many future questions must appear in both places, a shared mapping might help. If the list intentionally shows only selected information, separate columns may be the right decision.</p>
+<h2 class="govuk-heading-l">When custom code is justified</h2>
+<p class="govuk-body">The demo needs an identity of its own. Its layout uses the official service navigation macro with a DEMO title and supplies a custom footer to omit Crown branding. A reviewer can point to the requirement, identify the local code and see why it exists.</p>
+<p class="govuk-body">With a new request, first check whether an existing option solves it. If several pages need the same composition, consider a small shared wrapper that delegates to the official components. Where genuinely new behaviour is necessary, record the gap, keep the exception local and add a test for it.</p>
+<blockquote class="govuk-inset-text">Ask the agent to explain which existing component it reused, what service-specific code it added and what future change would require the team to revisit that code.</blockquote>
+    <nav class="govuk-pagination govuk-pagination--block" aria-label="Pagination">
+  <div class="govuk-pagination__prev">
+    <a class="govuk-link govuk-pagination__link" href="harness.html" rel="prev">
+      <svg class="govuk-pagination__icon govuk-pagination__icon--prev" xmlns="http://www.w3.org/2000/svg" height="13" width="15" aria-hidden="true" focusable="false" viewBox="0 0 15 13">
+        <path d="m6.5938-0.0078125-6.7266 6.7266 6.7441 6.4062 1.377-1.449-4.1856-3.9768h12.896v-2h-12.984l4.2931-4.293-1.414-1.414z"></path>
+      </svg>
+      <span class="govuk-pagination__link-title">
+        Previous<span class="govuk-visually-hidden"> page</span>
+      </span>
+      <span class="govuk-visually-hidden">:</span>
+      <span class="govuk-pagination__link-label">What a harness does</span>
+    </a>
+  </div>
+  <div class="govuk-pagination__next">
+    <a class="govuk-link govuk-pagination__link" href="validation.html" rel="next">
+      <svg class="govuk-pagination__icon govuk-pagination__icon--next" xmlns="http://www.w3.org/2000/svg" height="13" width="15" aria-hidden="true" focusable="false" viewBox="0 0 15 13">
+        <path d="m8.107-0.0078125-1.4136 1.414 4.2926 4.293h-12.986v2h12.896l-4.1855 3.9766 1.377 1.4492 6.7441-6.4062-6.7246-6.7266z"></path>
+      </svg>
+      <span class="govuk-pagination__link-title">
+        Next<span class="govuk-visually-hidden"> page</span>
+      </span>
+      <span class="govuk-visually-hidden">:</span>
+      <span class="govuk-pagination__link-label">What to validate</span>
+    </a>
+  </div>
+</nav>
+  </article>
+</div>
+        </main>
+      </div>
+<footer class="govuk-template__footer guide-footer"><div class="govuk-width-container"><p class="govuk-body-s">Student AI project · Fictional service using <a class="govuk-link" href="https://design-system.service.gov.uk/">GOV.UK Frontend</a></p></div></footer>
+  </body>
+</html>

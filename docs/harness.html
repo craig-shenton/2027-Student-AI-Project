@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+  <head>
+    <meta charset="utf-8">
+    <title>How a harness guides an AI agent – AI harness guide</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#1d70b8">
+<link rel="stylesheet" href="frontend.min.css">
+<link rel="stylesheet" href="guide.css">
+  </head>
+  <body class="govuk-template__body">
+        <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+<header>
+  <section aria-label="Service information"
+class="govuk-service-navigation govuk-service-navigation--inverse"
+data-module="govuk-service-navigation"
+>
+  <div class="govuk-width-container">
+    <div class="govuk-service-navigation__container">
+        <span class="govuk-service-navigation__service-name">
+            <a href="index.html" class="govuk-service-navigation__link">
+              DEMO
+            </a>
+        </span>
+        <nav aria-label="Menu" class="govuk-service-navigation__wrapper">
+          <ul class="govuk-service-navigation__list" id="navigation" >
+              <li class="govuk-service-navigation__item">
+                  <a class="govuk-service-navigation__link" href="index.html">
+                AI harness guide
+                  </a>
+              </li>
+              <li class="govuk-service-navigation__item">
+                  <a class="govuk-service-navigation__link" href="https://github.com/craig-shenton/2027-Student-AI-Project">
+                GitHub repository
+                  </a>
+              </li>
+            </ul>
+        </nav>
+    </div>
+    </div>
+  </section>
+</header>
+      <div class="govuk-width-container">
+        <main class="govuk-main-wrapper" id="main-content">
+<div class="govuk-grid-row">
+  <nav class="govuk-grid-column-one-third" aria-label="Guide chapters">
+    <p class="govuk-heading-s">In this guide</p>
+    <ol class="govuk-list chapters">
+      <li><a class="govuk-link" href="index.html">Project overview</a></li>
+      <li><a class="govuk-link" href="gds.html">GDS and GOV.UK Frontend</a></li>
+      <li><a class="govuk-link" href="harness.html" aria-current="page">What a harness does</a></li>
+      <li><a class="govuk-link" href="feature.html">Reuse in practice</a></li>
+      <li><a class="govuk-link" href="validation.html">What to validate</a></li>
+      <li><a class="govuk-link" href="experiment.html">Student experiment</a></li>
+      <li><a class="govuk-link" href="setup.html">Set up the demo</a></li>
+      <li><a class="govuk-link" href="tools.html">Connect the tools</a></li>
+      <li><a class="govuk-link" href="checks.html">Run validation</a></li>
+      <li><a class="govuk-link" href="review.html">Review a PR</a></li>
+    </ol>
+  </nav>
+  <article class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">Part 3 of 10</span>
+    <h1 class="govuk-heading-xl">How a harness guides an AI agent</h1>
+    <p class="govuk-body-l">A developer can write “use GOV.UK Frontend” in a prompt. A harness gives the agent a way to discover what that means in this repository, act on it, and check the result.</p>
+<h2 class="govuk-heading-l">Model, agent and harness</h2>
+<p class="govuk-body">A <strong>model</strong> generates a response from the information it receives. A <strong>coding agent</strong> uses a model to work through a task. It can read a file, propose an edit, run a command and use that output to decide what to do next.</p>
+<p class="govuk-body">The <strong>harness</strong> is the working environment the team puts around that process. It determines which project conventions the agent sees, which sources it can consult, what feedback it gets and what a reviewer can verify independently. A team can change its harness while keeping the same model.</p>
+<h2 class="govuk-heading-l">Why a prompt alone leaves room for drift</h2>
+<p class="govuk-body">Suppose a ticket says “Add a page where users can change their contact details. Use GOV.UK Frontend.” A model might interpret that as a visual requirement. A developer on this team means something more specific. Use the installed component package, follow the established form route, pass answers into the shared template and add coverage for the change.</p>
+<p class="govuk-body">New sessions may have little context about previous decisions. Writing down the convention makes it available next time. Giving the agent access to the code and guidance lets it check how to apply that convention to a new requirement.</p>
+<h2 class="govuk-heading-l">Three opportunities to influence a change</h2>
+<h3 class="govuk-heading-m">Before the agent writes code</h3>
+<p class="govuk-body">The ticket defines what users need. Repository instructions tell the agent how to work here. A reusable workflow, called a skill, tells it to locate a similar page and examine the official component options. The useful output at this stage is a short implementation decision.</p>
+<blockquote class="govuk-inset-text">The service already renders contact questions through the shared question template. I can add the new field to the existing configuration and reuse its label, hint and error handling.</blockquote>
+<h3 class="govuk-heading-m">While the agent works</h3>
+<p class="govuk-body">The agent can inspect examples from the installed package and ask a browser to exercise the change. When an error link takes someone to the wrong input, the agent can compare the target with the field ID, correct the configuration and try again. The feedback arrives while the change is still small.</p>
+<h3 class="govuk-heading-m">Before the team accepts the change</h3>
+<p class="govuk-body">GitHub runs saved checks on a clean checkout. The reviewer compares those results with the ticket and inspects the code that produced the page. A second implementation of a component may look right in the browser. The reviewer can still ask why it exists.</p>
+<h2 class="govuk-heading-l">What initiates each step?</h2>
+<table class="govuk-table"><thead class="govuk-table__head"><tr class="govuk-table__row"><th class="govuk-table__header" scope="col">Mechanism</th><th class="govuk-table__header" scope="col">How it works here</th></tr></thead><tbody class="govuk-table__body">
+<tr class="govuk-table__row"><th class="govuk-table__header" scope="row">Instructions and skill</th><td class="govuk-table__cell">The agent reads the project rules and follows a workflow when the task matches. This depends on the client loading the instructions and the agent following them.</td></tr>
+<tr class="govuk-table__row"><th class="govuk-table__header" scope="row">Tools</th><td class="govuk-table__cell">The agent can request guidance or drive a browser. The Model Context Protocol (MCP) is how the client calls those tools. Look for a completed call in the run.</td></tr>
+<tr class="govuk-table__row"><th class="govuk-table__header" scope="row">Local validation</th><td class="govuk-table__cell">The developer or agent runs a saved command. It can be repeated without the model present.</td></tr>
+<tr class="govuk-table__row"><th class="govuk-table__header" scope="row">Pull request</th><td class="govuk-table__cell">A PR targeting main starts an automated run. The reviewer sees results for a specific revision. Repository settings determine whether a failure blocks merging.</td></tr>
+</tbody></table>
+<h2 class="govuk-heading-l">Why the distinction matters</h2>
+<p class="govuk-body">Access to a tool does not guarantee its use. A completed lookup does not show that the advice was followed. A passing browser test does not identify which library generated the HTML. Each claim needs a different kind of evidence. Designing that evidence is part of the student project.</p>
+<p class="govuk-body">The same approach can be applied to another shared codebase. Replace the GOV.UK components with a team's existing data-access library, for example. The questions are still where the approved implementation lives, why the agent might bypass it, and how the reviewer could tell.</p>
+    <nav class="govuk-pagination govuk-pagination--block" aria-label="Pagination">
+  <div class="govuk-pagination__prev">
+    <a class="govuk-link govuk-pagination__link" href="gds.html" rel="prev">
+      <svg class="govuk-pagination__icon govuk-pagination__icon--prev" xmlns="http://www.w3.org/2000/svg" height="13" width="15" aria-hidden="true" focusable="false" viewBox="0 0 15 13">
+        <path d="m6.5938-0.0078125-6.7266 6.7266 6.7441 6.4062 1.377-1.449-4.1856-3.9768h12.896v-2h-12.984l4.2931-4.293-1.414-1.414z"></path>
+      </svg>
+      <span class="govuk-pagination__link-title">
+        Previous<span class="govuk-visually-hidden"> page</span>
+      </span>
+      <span class="govuk-visually-hidden">:</span>
+      <span class="govuk-pagination__link-label">GDS and GOV.UK Frontend</span>
+    </a>
+  </div>
+  <div class="govuk-pagination__next">
+    <a class="govuk-link govuk-pagination__link" href="feature.html" rel="next">
+      <svg class="govuk-pagination__icon govuk-pagination__icon--next" xmlns="http://www.w3.org/2000/svg" height="13" width="15" aria-hidden="true" focusable="false" viewBox="0 0 15 13">
+        <path d="m8.107-0.0078125-1.4136 1.414 4.2926 4.293h-12.986v2h12.896l-4.1855 3.9766 1.377 1.4492 6.7441-6.4062-6.7246-6.7266z"></path>
+      </svg>
+      <span class="govuk-pagination__link-title">
+        Next<span class="govuk-visually-hidden"> page</span>
+      </span>
+      <span class="govuk-visually-hidden">:</span>
+      <span class="govuk-pagination__link-label">Reuse in practice</span>
+    </a>
+  </div>
+</nav>
+  </article>
+</div>
+        </main>
+      </div>
+<footer class="govuk-template__footer guide-footer"><div class="govuk-width-container"><p class="govuk-body-s">Student AI project · Fictional service using <a class="govuk-link" href="https://design-system.service.gov.uk/">GOV.UK Frontend</a></p></div></footer>
+  </body>
+</html>

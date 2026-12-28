@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+  <head>
+    <meta charset="utf-8">
+    <title>Read the evidence – AI harness guide</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#1d70b8">
+<link rel="stylesheet" href="frontend.min.css">
+<link rel="stylesheet" href="guide.css">
+  </head>
+  <body class="govuk-template__body">
+        <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+<header>
+  <section aria-label="Service information"
+class="govuk-service-navigation govuk-service-navigation--inverse"
+data-module="govuk-service-navigation"
+>
+  <div class="govuk-width-container">
+    <div class="govuk-service-navigation__container">
+        <span class="govuk-service-navigation__service-name">
+            <a href="index.html" class="govuk-service-navigation__link">
+              DEMO
+            </a>
+        </span>
+        <nav aria-label="Menu" class="govuk-service-navigation__wrapper">
+          <ul class="govuk-service-navigation__list" id="navigation" >
+              <li class="govuk-service-navigation__item">
+                  <a class="govuk-service-navigation__link" href="index.html">
+                AI harness guide
+                  </a>
+              </li>
+              <li class="govuk-service-navigation__item">
+                  <a class="govuk-service-navigation__link" href="https://github.com/craig-shenton/2027-Student-AI-Project">
+                GitHub repository
+                  </a>
+              </li>
+            </ul>
+        </nav>
+    </div>
+    </div>
+  </section>
+</header>
+      <div class="govuk-width-container">
+        <main class="govuk-main-wrapper" id="main-content">
+<div class="govuk-grid-row">
+  <nav class="govuk-grid-column-one-third" aria-label="Guide chapters">
+    <p class="govuk-heading-s">In this guide</p>
+    <ol class="govuk-list chapters">
+      <li><a class="govuk-link" href="index.html">Project overview</a></li>
+      <li><a class="govuk-link" href="gds.html">GDS and GOV.UK Frontend</a></li>
+      <li><a class="govuk-link" href="harness.html">What a harness does</a></li>
+      <li><a class="govuk-link" href="feature.html">Reuse in practice</a></li>
+      <li><a class="govuk-link" href="validation.html">What to validate</a></li>
+      <li><a class="govuk-link" href="experiment.html">Student experiment</a></li>
+      <li><a class="govuk-link" href="setup.html">Set up the demo</a></li>
+      <li><a class="govuk-link" href="tools.html">Connect the tools</a></li>
+      <li><a class="govuk-link" href="checks.html" aria-current="page">Run validation</a></li>
+      <li><a class="govuk-link" href="review.html">Review a PR</a></li>
+    </ol>
+  </nav>
+  <article class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">Part 9 of 10</span>
+    <h1 class="govuk-heading-xl">Read the evidence</h1>
+    <p class="govuk-body-l">One command runs four checks. Each covers a different class of problem, and each has a limit.</p>
+<pre><code>npm run validate</code></pre>
+<p class="govuk-body"><code>scripts/validate.mjs</code> runs the suites in sequence, writes a record after each and continues after a failed suite. The final process exits unsuccessfully if a required check fails. Here is an abbreviated example from the worked application.</p>
+<pre><code>HTTP            passed     2 passed, 0 failed, 0 skipped
+browser         passed     1 expected, 0 unexpected
+accessibility   passed     1 expected, 0 unexpected
+CSS             no input   0 files</code></pre>
+<h2 class="govuk-heading-l">Reproduce one result</h2>
+<h3 class="govuk-heading-m">HTTP · npm test</h3>
+<p class="govuk-body">Exercises the app through local HTTP requests. The tests cover rendering, invalid input, correction, saving once and reading after a restart. If the response is wrong before the browser runs, inspect the route and database first.</p>
+<h3 class="govuk-heading-m">Browser · npm run test:browser</h3>
+<p class="govuk-body">Chromium uses visible controls to complete the journey, correct a telephone error, edit the answer, submit and find the saved entry with its timestamp. The shared fixture starts a temporary server and database for each test. Add journey specs under <code>browser-tests/</code> with a <code>.spec.js</code> suffix.</p>
+<figure><a class="govuk-link" href="images/telephone-error.png"><img src="images/telephone-error.png" alt="Telephone page showing the error summary, the matching message by the field and the retained value invalid"></a><figcaption class="govuk-body-s">An invalid answer is one of the two states scanned by the accessibility test. The browser journey separately checks whether the user can correct it.</figcaption></figure><h3 class="govuk-heading-m">Accessibility · npm run test:a11y</h3>
+<p class="govuk-body">The current axe test scans the telephone question on arrival and after an invalid answer. One passing test represents two scans. Open the attached JSON for the rule IDs and selectors. Add new page checks using the <code>-accessibility.spec.js</code> suffix. Review wording, keyboard behaviour and assistive technology manually too.</p>
+<h3 class="govuk-heading-m">Styles · npm run lint:css</h3>
+<p class="govuk-body">GDS Stylelint scans authored CSS under <code>app/</code>. Generated directories and minified styles are excluded. A named colour such as <code>red</code> triggers the <code>color-named</code> rule. With no authored CSS, validation reports no input. The separate lint command exits successfully in that case.</p>
+<h2 class="govuk-heading-l">See what failure looks like</h2>
+<p class="govuk-body">In a POSIX shell, temporarily remove the label from the rendered telephone page. This demonstration changes the in-memory browser document for one command.</p>
+<pre><code>A11Y_REMOVE_TELEPHONE_LABEL=1 npm run test:a11y</code></pre>
+<p class="govuk-body">The command should fail. Look for the field selector and the heading that lost its text. These are examples from the original demonstration.</p>
+<pre><code>empty-heading: [[&quot;h1&quot;]]
+label-title-only: [[&quot;#telephone&quot;]]
+label: [[&quot;#telephone&quot;]]</code></pre>
+<p class="govuk-body">Run <code>npm run validate</code> again with the normal environment. If it fails, compare the first failed assertion with the page screenshot and the ticket. Check whether the application, the test expectation or the environment needs correcting.</p>
+<h2 class="govuk-heading-l">Open the reports</h2>
+<pre><code>npx playwright show-report playwright-report/browser
+# Stop the viewer with Ctrl+C before opening the other report.
+npx playwright show-report playwright-report/accessibility</code></pre>
+<p class="govuk-body">After full validation, <code>test-results/validation/results.json</code> contains the suite outcomes and elapsed times. The HTML reports give the steps for individual tests. Local failure traces may include session information. Keep them local. The GitHub workflow disables traces and publishes reports and failure screenshots from synthetic journeys.</p>
+    <nav class="govuk-pagination govuk-pagination--block" aria-label="Pagination">
+  <div class="govuk-pagination__prev">
+    <a class="govuk-link govuk-pagination__link" href="tools.html" rel="prev">
+      <svg class="govuk-pagination__icon govuk-pagination__icon--prev" xmlns="http://www.w3.org/2000/svg" height="13" width="15" aria-hidden="true" focusable="false" viewBox="0 0 15 13">
+        <path d="m6.5938-0.0078125-6.7266 6.7266 6.7441 6.4062 1.377-1.449-4.1856-3.9768h12.896v-2h-12.984l4.2931-4.293-1.414-1.414z"></path>
+      </svg>
+      <span class="govuk-pagination__link-title">
+        Previous<span class="govuk-visually-hidden"> page</span>
+      </span>
+      <span class="govuk-visually-hidden">:</span>
+      <span class="govuk-pagination__link-label">Connect the tools</span>
+    </a>
+  </div>
+  <div class="govuk-pagination__next">
+    <a class="govuk-link govuk-pagination__link" href="review.html" rel="next">
+      <svg class="govuk-pagination__icon govuk-pagination__icon--next" xmlns="http://www.w3.org/2000/svg" height="13" width="15" aria-hidden="true" focusable="false" viewBox="0 0 15 13">
+        <path d="m8.107-0.0078125-1.4136 1.414 4.2926 4.293h-12.986v2h12.896l-4.1855 3.9766 1.377 1.4492 6.7441-6.4062-6.7246-6.7266z"></path>
+      </svg>
+      <span class="govuk-pagination__link-title">
+        Next<span class="govuk-visually-hidden"> page</span>
+      </span>
+      <span class="govuk-visually-hidden">:</span>
+      <span class="govuk-pagination__link-label">Review a PR</span>
+    </a>
+  </div>
+</nav>
+  </article>
+</div>
+        </main>
+      </div>
+<footer class="govuk-template__footer guide-footer"><div class="govuk-width-container"><p class="govuk-body-s">Student AI project · Fictional service using <a class="govuk-link" href="https://design-system.service.gov.uk/">GOV.UK Frontend</a></p></div></footer>
+  </body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+  <head>
+    <meta charset="utf-8">
+    <title>What the agent can see – AI harness guide</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#1d70b8">
+<link rel="stylesheet" href="frontend.min.css">
+<link rel="stylesheet" href="guide.css">
+  </head>
+  <body class="govuk-template__body">
+        <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+<header>
+  <section aria-label="Service information"
+class="govuk-service-navigation govuk-service-navigation--inverse"
+data-module="govuk-service-navigation"
+>
+  <div class="govuk-width-container">
+    <div class="govuk-service-navigation__container">
+        <span class="govuk-service-navigation__service-name">
+            <a href="index.html" class="govuk-service-navigation__link">
+              DEMO
+            </a>
+        </span>
+        <nav aria-label="Menu" class="govuk-service-navigation__wrapper">
+          <ul class="govuk-service-navigation__list" id="navigation" >
+              <li class="govuk-service-navigation__item">
+                  <a class="govuk-service-navigation__link" href="index.html">
+                AI harness guide
+                  </a>
+              </li>
+              <li class="govuk-service-navigation__item">
+                  <a class="govuk-service-navigation__link" href="https://github.com/craig-shenton/2027-Student-AI-Project">
+                GitHub repository
+                  </a>
+              </li>
+            </ul>
+        </nav>
+    </div>
+    </div>
+  </section>
+</header>
+      <div class="govuk-width-container">
+        <main class="govuk-main-wrapper" id="main-content">
+<div class="govuk-grid-row">
+  <nav class="govuk-grid-column-one-third" aria-label="Guide chapters">
+    <p class="govuk-heading-s">In this guide</p>
+    <ol class="govuk-list chapters">
+      <li><a class="govuk-link" href="index.html">Project overview</a></li>
+      <li><a class="govuk-link" href="gds.html">GDS and GOV.UK Frontend</a></li>
+      <li><a class="govuk-link" href="harness.html">What a harness does</a></li>
+      <li><a class="govuk-link" href="feature.html">Reuse in practice</a></li>
+      <li><a class="govuk-link" href="validation.html">What to validate</a></li>
+      <li><a class="govuk-link" href="experiment.html">Student experiment</a></li>
+      <li><a class="govuk-link" href="setup.html">Set up the demo</a></li>
+      <li><a class="govuk-link" href="tools.html" aria-current="page">Connect the tools</a></li>
+      <li><a class="govuk-link" href="checks.html">Run validation</a></li>
+      <li><a class="govuk-link" href="review.html">Review a PR</a></li>
+    </ol>
+  </nav>
+  <article class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">Part 8 of 10</span>
+    <h1 class="govuk-heading-xl">What the agent can see</h1>
+    <p class="govuk-body-l">Two tools answer different questions. The Design System server explains the intended behaviour. The browser server shows the behaviour of your running app.</p>
+<h2 class="govuk-heading-l">Connect a local client</h2>
+<p class="govuk-body">The Model Context Protocol (MCP) lets an agent discover and call tools. Here the client starts two local processes and exchanges messages over standard input and output. Install <a class="govuk-link" href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> for the Python launcher and complete the <a class="govuk-link" href="setup.html">Node and Chromium setup</a>.</p>
+<p class="govuk-body">The project adapter in <code>.codex/config.toml</code> registers both tools in clients that support it. For a client that accepts an <code>mcpServers</code> JSON object, replace both example paths below with absolute paths on your machine.</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;govuk-design-system&quot;: {
+      &quot;command&quot;: &quot;uv&quot;,
+      &quot;args&quot;: [&quot;run&quot;, &quot;--script&quot;, &quot;/project/scripts/govuk-design-system-mcp.py&quot;]
+    },
+    &quot;playwright&quot;: {
+      &quot;command&quot;: &quot;node&quot;,
+      &quot;args&quot;: [&quot;/project/scripts/playwright-mcp.mjs&quot;]
+    }
+  }
+}</code></pre>
+<p class="govuk-body">Open a fresh session and check the tools list. The Python launcher works around a sibling import issue in server version 0.1.1. It needs network access for the package and upstream guidance. The browser launcher uses a separate headless Chromium profile. Both launchers expect a client with local process support.</p>
+<h2 class="govuk-heading-l">Watch a real lookup</h2>
+<blockquote class="govuk-inset-text">Use the Design System tool to look up Error summary. Show the tool call, the source and where each link should lead.</blockquote>
+<p class="govuk-body">The tool call should contain these arguments. Expand the tool result in your client to see the returned documentation.</p>
+<pre><code>{
+  &quot;name&quot;: &quot;get_component_guidance&quot;,
+  &quot;arguments&quot;: { &quot;name&quot;: &quot;error-summary&quot; }
+}</code></pre>
+<p class="govuk-body">The <a class="govuk-link" href="https://design-system.service.gov.uk/components/error-summary/">guidance</a> calls for focus on the summary and links to the affected inputs. If the server is unavailable, record that fact and identify any public guidance you used instead.</p>
+<h2 class="govuk-heading-l">Check the installed implementation</h2>
+<pre><code>npm ls govuk-frontend --depth=0
+ls node_modules/govuk-frontend/dist/govuk/components/input/</code></pre>
+<p class="govuk-body">Read <code>fixtures.json</code> for examples and rendered HTML, <code>macro-options.json</code> for accepted options and <code>macro.njk</code> for the official template macro. The documentation uses the name Text input. Its package folder is <code>input</code>.</p>
+<h2 class="govuk-heading-l">Ask for a browser observation</h2>
+<p class="govuk-body">Start <code>npm run inspect:demo</code> and verify the marker. Then try this request.</p>
+<blockquote class="govuk-inset-text">Use Playwright MCP to open http://127.0.0.1:3107/, select Start and continue with both name fields empty. Read the error summary, follow the first link and report which input has focus.</blockquote>
+<p class="govuk-body">Look for the navigation, snapshot and click calls. The summary should contain two links. Following the first should focus <code>firstName</code>. The client displays these observations during the task. The PR check runs saved tests independently.</p>
+<h2 class="govuk-heading-l">What triggers the workflow?</h2>
+<p class="govuk-body"><a class="govuk-link" href="../AGENTS.md">AGENTS.md</a> directs form requests to the <a class="govuk-link" href="../.agents/skills/govuk-component-workflow/SKILL.md">component skill</a>. The agent reads it when planning, reviewing or implementing a relevant task. Clients differ in how they load project instructions. Register the workflow in your client if it does not discover it. To verify discovery, ask for a plan in plain language and look for the actual tool calls.</p>
+    <nav class="govuk-pagination govuk-pagination--block" aria-label="Pagination">
+  <div class="govuk-pagination__prev">
+    <a class="govuk-link govuk-pagination__link" href="setup.html" rel="prev">
+      <svg class="govuk-pagination__icon govuk-pagination__icon--prev" xmlns="http://www.w3.org/2000/svg" height="13" width="15" aria-hidden="true" focusable="false" viewBox="0 0 15 13">
+        <path d="m6.5938-0.0078125-6.7266 6.7266 6.7441 6.4062 1.377-1.449-4.1856-3.9768h12.896v-2h-12.984l4.2931-4.293-1.414-1.414z"></path>
+      </svg>
+      <span class="govuk-pagination__link-title">
+        Previous<span class="govuk-visually-hidden"> page</span>
+      </span>
+      <span class="govuk-visually-hidden">:</span>
+      <span class="govuk-pagination__link-label">Set up the demo</span>
+    </a>
+  </div>
+  <div class="govuk-pagination__next">
+    <a class="govuk-link govuk-pagination__link" href="checks.html" rel="next">
+      <svg class="govuk-pagination__icon govuk-pagination__icon--next" xmlns="http://www.w3.org/2000/svg" height="13" width="15" aria-hidden="true" focusable="false" viewBox="0 0 15 13">
+        <path d="m8.107-0.0078125-1.4136 1.414 4.2926 4.293h-12.986v2h12.896l-4.1855 3.9766 1.377 1.4492 6.7441-6.4062-6.7246-6.7266z"></path>
+      </svg>
+      <span class="govuk-pagination__link-title">
+        Next<span class="govuk-visually-hidden"> page</span>
+      </span>
+      <span class="govuk-visually-hidden">:</span>
+      <span class="govuk-pagination__link-label">Run validation</span>
+    </a>
+  </div>
+</nav>
+  </article>
+</div>
+        </main>
+      </div>
+<footer class="govuk-template__footer guide-footer"><div class="govuk-width-container"><p class="govuk-body-s">Student AI project · Fictional service using <a class="govuk-link" href="https://design-system.service.gov.uk/">GOV.UK Frontend</a></p></div></footer>
+  </body>
+</html>
