@@ -46,3 +46,15 @@ The demonstration above was run through the configured Playwright MCP server. Th
 After the first link was selected, the browser returned `{"hash":"#firstName","focused":"firstName"}`. The demonstration stopped on the error page without saving a submission.
 
 The standalone Chromium check passed, including the saved entry and its UTC timestamp. The normal demo database files had identical checksums before and after the automated tests.
+
+## Scan the telephone page for accessibility findings
+
+Run `npm run test:a11y` after installing Chromium. The check uses the same isolated server and temporary database as the browser journey. It scans the initial telephone question and its validation error state, reports each URL and violation count, and shows rule IDs and affected selectors when it finds violations. A finding fails the command. The scan covers these two states and supplements keyboard and manual checks.
+
+To demonstrate a failing scan, run:
+
+```sh
+A11Y_REMOVE_TELEPHONE_LABEL=1 npm run test:a11y
+```
+
+This removes the telephone label from the first rendered page in memory. It leaves the template intact. In the verified run, both normal scans reported zero violations. The demonstration reported `label` against `#telephone` and exited with status 1.
