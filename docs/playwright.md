@@ -17,7 +17,7 @@ Start the demo with `npm start` and open a fresh project session after registeri
 node /absolute/path/to/project/scripts/playwright-mcp.mjs
 ```
 
-The launcher uses an isolated, headless browser profile and configures the demo origin `http://127.0.0.1:3000`. Confirm the session shows browser navigation and snapshot tools. Approve the browser calls if your client prompts for permission.
+The launcher uses an isolated, headless browser profile and allows the local demo on port 3000 and isolated inspection on port 3107. Confirm the session shows browser navigation and snapshot tools. Approve the browser calls if your client prompts for permission.
 
 Try this prompt:
 
@@ -29,7 +29,7 @@ Try this prompt:
 npm run test:browser
 ```
 
-This command starts its own server on a temporary local port and points `DATABASE_PATH` at a temporary SQLite file. It checks review, confirmation and the saved timestamp in the submissions list, then removes its test server and database. It runs independently of the live demo and the MCP connection. Run `npm test` separately for the existing HTTP tests.
+This command starts its own server on a temporary local port and points `DATABASE_PATH` at a temporary SQLite file. It checks the telephone error summary, correction, review, editing, confirmation and the saved timestamp in the submissions list, then removes its test server and database. It runs independently of the live demo and the MCP connection. Run `npm test` separately for the existing HTTP tests.
 
 ## Review evidence
 

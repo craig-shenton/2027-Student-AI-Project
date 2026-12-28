@@ -1,0 +1,12 @@
+// Compile from the repository root with the command in docs/README.md.
+@use "govuk/base" with (
+  $govuk-font-family: (arial, sans-serif)
+);
+@use "govuk/core";
+@use "govuk/objects";
+@use "govuk/utilities";
+@use "govuk/components/service-navigation";
+@use "govuk/components/skip-link";
+@use "govuk/components/inset-text";
+@use "govuk/components/pagination";
+@use "govuk/components/table";

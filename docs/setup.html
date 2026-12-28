@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+  <head>
+    <meta charset="utf-8">
+    <title>Run your first check – AI harness guide</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#1d70b8">
+<link rel="stylesheet" href="frontend.min.css">
+<link rel="stylesheet" href="guide.css">
+  </head>
+  <body class="govuk-template__body">
+        <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+<header>
+  <section aria-label="Service information"
+class="govuk-service-navigation govuk-service-navigation--inverse"
+data-module="govuk-service-navigation"
+>
+  <div class="govuk-width-container">
+    <div class="govuk-service-navigation__container">
+        <span class="govuk-service-navigation__service-name">
+            <a href="index.html" class="govuk-service-navigation__link">
+              DEMO
+            </a>
+        </span>
+        <nav aria-label="Menu" class="govuk-service-navigation__wrapper">
+          <ul class="govuk-service-navigation__list" id="navigation" >
+              <li class="govuk-service-navigation__item">
+                  <a class="govuk-service-navigation__link" href="index.html">
+                AI harness guide
+                  </a>
+              </li>
+              <li class="govuk-service-navigation__item">
+                  <a class="govuk-service-navigation__link" href="https://github.com/craig-shenton/2027-Student-AI-Project">
+                GitHub repository
+                  </a>
+              </li>
+            </ul>
+        </nav>
+    </div>
+    </div>
+  </section>
+</header>
+      <div class="govuk-width-container">
+        <main class="govuk-main-wrapper" id="main-content">
+<div class="govuk-grid-row">
+  <nav class="govuk-grid-column-one-third" aria-label="Guide chapters">
+    <p class="govuk-heading-s">In this guide</p>
+    <ol class="govuk-list chapters">
+      <li><a class="govuk-link" href="index.html">Project overview</a></li>
+      <li><a class="govuk-link" href="gds.html">GDS and GOV.UK Frontend</a></li>
+      <li><a class="govuk-link" href="harness.html">What a harness does</a></li>
+      <li><a class="govuk-link" href="feature.html">Reuse in practice</a></li>
+      <li><a class="govuk-link" href="validation.html">What to validate</a></li>
+      <li><a class="govuk-link" href="experiment.html">Student experiment</a></li>
+      <li><a class="govuk-link" href="setup.html" aria-current="page">Set up the demo</a></li>
+      <li><a class="govuk-link" href="tools.html">Connect the tools</a></li>
+      <li><a class="govuk-link" href="checks.html">Run validation</a></li>
+      <li><a class="govuk-link" href="review.html">Review a PR</a></li>
+    </ol>
+  </nav>
+  <article class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">Part 7 of 10</span>
+    <h1 class="govuk-heading-xl">Run your first check</h1>
+    <p class="govuk-body-l">Start with a clean checkout. You can run all the automated checks before connecting an agent.</p>
+    <h2 class="govuk-heading-l">Choose your starting point</h2>
+<p class="govuk-body">Use <a class="govuk-link" href="https://github.com/craig-shenton/2027-Student-AI-Project/tree/starter">starter</a> to build your own harness. It contains the submission service and HTTP tests. Create a working branch from that version and follow its README. Keep the worked solution separate if you are running a comparison.</p>
+<p class="govuk-body">Use <a class="govuk-link" href="https://github.com/craig-shenton/2027-Student-AI-Project/tree/main">main</a> to explore the completed example. The commands in the rest of this guide apply to that branch.</p>
+<h2 class="govuk-heading-l">Install the worked example</h2>
+<p class="govuk-body">Use Git, Node.js 24 and npm. Run the commands from a terminal. If you have already cloned the repository, start in its root and check your branch and local edits before switching.</p>
+<pre><code>git clone https://github.com/craig-shenton/2027-Student-AI-Project.git
+cd 2027-Student-AI-Project
+git switch main
+npm ci
+npx playwright install chromium
+npm run validate</code></pre>
+<p class="govuk-body">On Linux, use <code>npx playwright install --with-deps chromium</code> when system libraries are missing. The lockfile supplies the project dependencies. The separate browser installation supplies Chromium.</p>
+<p class="govuk-body">Look for the HTTP, browser, accessibility and CSS results. A clean checkout can report <strong>CSS · no input</strong> because it uses the packaged GOV.UK stylesheet. If validation fails, the <a class="govuk-link" href="checks.html">checks guide</a> explains how to isolate the failing suite.</p>
+<h2 class="govuk-heading-l">Try the application</h2>
+<pre><code>npm start</code></pre>
+<p class="govuk-body">Open <a class="govuk-link" href="http://127.0.0.1:3000/">the local demo</a>. Select Start. Enter Jo Example, 10 Example Road, Test Town, SW1A 1AA and jo@example.com. On the telephone page try <code>invalid</code>, then correct it to <code>07700 900123</code>. Review and edit your answer before submitting. Use Submissions to find the saved row and its UTC timestamp.</p>
+<p class="govuk-body">Anyone with access to the demo can view the list. Use fictional data. This server saves drafts and submissions to <code>data/submissions.sqlite</code>. Stop it with Ctrl+C. The saved browser tests start a separate server on a temporary port with their own SQLite file.</p>
+<h2 class="govuk-heading-l">Inspect a feature safely</h2>
+<pre><code>npm run inspect:demo</code></pre>
+<p class="govuk-body">For a manual check on a feature branch, use this command in the checkout you changed. Open <a class="govuk-link" href="http://127.0.0.1:3107/__review">the review marker</a> and compare it with the terminal. The marker includes the commit and a unique value for this process. A match confirms which server you reached. Restart it after editing server code.</p>
+<p class="govuk-body">Open <a class="govuk-link" href="http://127.0.0.1:3107/">the isolated demo</a>. Its database is temporary. Stop the server with Ctrl+C to clean it up. If the port is busy, check which copy of the project is already running before continuing.</p>
+<h2 class="govuk-heading-l">Find the code</h2>
+<ul class="govuk-list govuk-list--bullet"><li><code>app/routes/index.js</code> defines the questions, validation, navigation and saving.</li><li><code>app/views/</code> holds Nunjucks templates. The shared question template renders the individual form pages.</li><li><code>app/database.js</code> opens SQLite and upgrades older records.</li><li><code>tests/</code> checks HTTP responses. <code>browser-tests/</code> exercises rendered pages.</li></ul>
+    <nav class="govuk-pagination govuk-pagination--block" aria-label="Pagination">
+  <div class="govuk-pagination__prev">
+    <a class="govuk-link govuk-pagination__link" href="experiment.html" rel="prev">
+      <svg class="govuk-pagination__icon govuk-pagination__icon--prev" xmlns="http://www.w3.org/2000/svg" height="13" width="15" aria-hidden="true" focusable="false" viewBox="0 0 15 13">
+        <path d="m6.5938-0.0078125-6.7266 6.7266 6.7441 6.4062 1.377-1.449-4.1856-3.9768h12.896v-2h-12.984l4.2931-4.293-1.414-1.414z"></path>
+      </svg>
+      <span class="govuk-pagination__link-title">
+        Previous<span class="govuk-visually-hidden"> page</span>
+      </span>
+      <span class="govuk-visually-hidden">:</span>
+      <span class="govuk-pagination__link-label">Student experiment</span>
+    </a>
+  </div>
+  <div class="govuk-pagination__next">
+    <a class="govuk-link govuk-pagination__link" href="tools.html" rel="next">
+      <svg class="govuk-pagination__icon govuk-pagination__icon--next" xmlns="http://www.w3.org/2000/svg" height="13" width="15" aria-hidden="true" focusable="false" viewBox="0 0 15 13">
+        <path d="m8.107-0.0078125-1.4136 1.414 4.2926 4.293h-12.986v2h12.896l-4.1855 3.9766 1.377 1.4492 6.7441-6.4062-6.7246-6.7266z"></path>
+      </svg>
+      <span class="govuk-pagination__link-title">
+        Next<span class="govuk-visually-hidden"> page</span>
+      </span>
+      <span class="govuk-visually-hidden">:</span>
+      <span class="govuk-pagination__link-label">Connect the tools</span>
+    </a>
+  </div>
+</nav>
+  </article>
+</div>
+        </main>
+      </div>
+<footer class="govuk-template__footer guide-footer"><div class="govuk-width-container"><p class="govuk-body-s">Student AI project · Fictional service using <a class="govuk-link" href="https://design-system.service.gov.uk/">GOV.UK Frontend</a></p></div></footer>
+  </body>
+</html>

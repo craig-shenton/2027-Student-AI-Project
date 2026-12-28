@@ -1,6 +1,6 @@
 # 010 · Connect Playwright MCP for live browser inspection
 
-**Status** Ready for review
+**Status** Delivered
 **Deliver together with** [011 · Add one repeatable Playwright journey check](011-playwright-check.md)
 
 **Depends on** The form workflow and Design System MCP merged in PRs #1 and #2

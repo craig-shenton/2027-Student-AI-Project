@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+  <head>
+    <meta charset="utf-8">
+    <title>Decide whether to merge – AI harness guide</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#1d70b8">
+<link rel="stylesheet" href="frontend.min.css">
+<link rel="stylesheet" href="guide.css">
+  </head>
+  <body class="govuk-template__body">
+        <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+<header>
+  <section aria-label="Service information"
+class="govuk-service-navigation govuk-service-navigation--inverse"
+data-module="govuk-service-navigation"
+>
+  <div class="govuk-width-container">
+    <div class="govuk-service-navigation__container">
+        <span class="govuk-service-navigation__service-name">
+            <a href="index.html" class="govuk-service-navigation__link">
+              DEMO
+            </a>
+        </span>
+        <nav aria-label="Menu" class="govuk-service-navigation__wrapper">
+          <ul class="govuk-service-navigation__list" id="navigation" >
+              <li class="govuk-service-navigation__item">
+                  <a class="govuk-service-navigation__link" href="index.html">
+                AI harness guide
+                  </a>
+              </li>
+              <li class="govuk-service-navigation__item">
+                  <a class="govuk-service-navigation__link" href="https://github.com/craig-shenton/2027-Student-AI-Project">
+                GitHub repository
+                  </a>
+              </li>
+            </ul>
+        </nav>
+    </div>
+    </div>
+  </section>
+</header>
+      <div class="govuk-width-container">
+        <main class="govuk-main-wrapper" id="main-content">
+<div class="govuk-grid-row">
+  <nav class="govuk-grid-column-one-third" aria-label="Guide chapters">
+    <p class="govuk-heading-s">In this guide</p>
+    <ol class="govuk-list chapters">
+      <li><a class="govuk-link" href="index.html">Project overview</a></li>
+      <li><a class="govuk-link" href="gds.html">GDS and GOV.UK Frontend</a></li>
+      <li><a class="govuk-link" href="harness.html">What a harness does</a></li>
+      <li><a class="govuk-link" href="feature.html">Reuse in practice</a></li>
+      <li><a class="govuk-link" href="validation.html">What to validate</a></li>
+      <li><a class="govuk-link" href="experiment.html">Student experiment</a></li>
+      <li><a class="govuk-link" href="setup.html">Set up the demo</a></li>
+      <li><a class="govuk-link" href="tools.html">Connect the tools</a></li>
+      <li><a class="govuk-link" href="checks.html">Run validation</a></li>
+      <li><a class="govuk-link" href="review.html" aria-current="page">Review a PR</a></li>
+    </ol>
+  </nav>
+  <article class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">Part 10 of 10</span>
+    <h1 class="govuk-heading-xl">Decide whether to merge</h1>
+    <p class="govuk-body-l">Start with the original ticket. A passing run tells you which checks succeeded. The acceptance examples tell you whether those checks cover the requested change.</p>
+<h2 class="govuk-heading-l">Prepare the review</h2>
+<p class="govuk-body">Inspect the changes before publishing. Include the ticket, decisions, guidance sources and any manual observations in the <a class="govuk-link" href="../.github/pull_request_template.md">PR template</a>. Link to evidence for each requirement and identify anything that remains unverified.</p>
+<pre><code>git status --short
+git diff --check
+git diff main...HEAD --stat
+npm run validate</code></pre>
+<p class="govuk-body">The three-dot diff shows committed changes since the shared base. Inspect staged and unstaged changes separately. When you authorise the agent to open a PR, specify the branch, scope and whether to leave it open for review.</p>
+<h2 class="govuk-heading-l">Read the automated run</h2>
+<ol class="govuk-list govuk-list--number"><li>Open the PR’s <strong>Checks</strong> tab and select <strong>Feature validation</strong>. Follow the link to the Actions run and its summary.</li>
+<li>Compare the PR head SHA with the latest commit. The checkout SHA can be different because GitHub tests a merge with main. A new push cancels an older run for the same PR.</li>
+<li>Read each suite’s counts and the page states from axe. Check for setup failures and missing evidence. If setup stopped early, read the logs before interpreting the results.</li>
+<li>Use <strong>Download review evidence</strong> within seven days. Extract the archive and open the HTML reports. For a failure, inspect the step, screenshot and affected selector together.</li></ol>
+<p class="govuk-body"><a class="govuk-link" href="https://github.com/craig-shenton/2027-Student-AI-Project/pull/6">PR #6</a> introduced this workflow. Its <a class="govuk-link" href="https://github.com/craig-shenton/2027-Student-AI-Project/actions/runs/52340625203">first successful run</a> is a worked example. Older artifacts can expire even while the run record remains available.</p>
+<h2 class="govuk-heading-l">Review how the feature was built</h2>
+<p class="govuk-body">Start with a changed page. Trace its controls to their Nunjucks imports. Find the existing page that solves the closest problem and compare the two implementations. Look for copied markup, a second set of validation rules, new styles or a dependency added for a single interaction.</p>
+<blockquote class="govuk-inset-text">Show where the new page uses the existing components. Explain each local exception and show me how many places we would need to edit if the same requirement changed across the service.</blockquote>
+<h3 class="govuk-heading-m">Example review comment</h3>
+<p class="govuk-body">“The new address journey passes, but the correspondence page defines its own postcode error and repeats the input markup. Can we use the shared question template and define the error once? Please keep separate IDs for the two addresses and show that correcting one leaves the other unchanged.”</p>
+<p class="govuk-body">Check for weaker assertions, skipped states and changed test selectors. Record any accepted exception and its reason so the next agent can tell when it applies.</p>
+<h2 class="govuk-heading-l">Who can merge?</h2>
+<p class="govuk-body">Keep the decision with the project owner or assigned reviewer. A repository administrator can require pull requests and the Feature validation check on main. Verify enforcement in the repository settings. The workflow file alone cannot establish that a failing PR is blocked. For a solo project, agree a review process before requiring another approver.</p>
+<h2 class="govuk-heading-l">Continue the project</h2>
+<p class="govuk-body">After merging, start the next feature from updated main. For the student comparison, save the original prompt, revision, model settings and separate scores before moving on. Keep the worked solution out of a ticket-only run.</p>
+<p class="govuk-body"><a class="govuk-link" href="index.html">Return to the project overview</a> or read the <a class="govuk-link" href="feature-workflow-backlog.md">remaining engineering backlog</a>.</p>
+    <nav class="govuk-pagination govuk-pagination--block" aria-label="Pagination">
+  <div class="govuk-pagination__prev">
+    <a class="govuk-link govuk-pagination__link" href="checks.html" rel="prev">
+      <svg class="govuk-pagination__icon govuk-pagination__icon--prev" xmlns="http://www.w3.org/2000/svg" height="13" width="15" aria-hidden="true" focusable="false" viewBox="0 0 15 13">
+        <path d="m6.5938-0.0078125-6.7266 6.7266 6.7441 6.4062 1.377-1.449-4.1856-3.9768h12.896v-2h-12.984l4.2931-4.293-1.414-1.414z"></path>
+      </svg>
+      <span class="govuk-pagination__link-title">
+        Previous<span class="govuk-visually-hidden"> page</span>
+      </span>
+      <span class="govuk-visually-hidden">:</span>
+      <span class="govuk-pagination__link-label">Run validation</span>
+    </a>
+  </div>
+</nav>
+  </article>
+</div>
+        </main>
+      </div>
+<footer class="govuk-template__footer guide-footer"><div class="govuk-width-container"><p class="govuk-body-s">Student AI project · Fictional service using <a class="govuk-link" href="https://design-system.service.gov.uk/">GOV.UK Frontend</a></p></div></footer>
+  </body>
+</html>

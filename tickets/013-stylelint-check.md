@@ -1,6 +1,6 @@
 # 013 · Check project styles with GDS Stylelint
 
-**Status** Ready for review
+**Status** Delivered
 
 **Depends on** The browser and accessibility checks merged in [PR #3](https://github.com/craig-shenton/2027-Student-AI-Project/pull/3) and [PR #4](https://github.com/craig-shenton/2027-Student-AI-Project/pull/4)
 

@@ -1,7 +1,6 @@
 # 001 · Serve an introduction page
 
-**Status** Ready for review  
-**Owner** Codex
+**Status** Delivered
 
 ## Outcome
 

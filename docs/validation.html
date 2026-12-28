@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+  <head>
+    <meta charset="utf-8">
+    <title>Checking behaviour and code reuse – AI harness guide</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#1d70b8">
+<link rel="stylesheet" href="frontend.min.css">
+<link rel="stylesheet" href="guide.css">
+  </head>
+  <body class="govuk-template__body">
+        <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+<header>
+  <section aria-label="Service information"
+class="govuk-service-navigation govuk-service-navigation--inverse"
+data-module="govuk-service-navigation"
+>
+  <div class="govuk-width-container">
+    <div class="govuk-service-navigation__container">
+        <span class="govuk-service-navigation__service-name">
+            <a href="index.html" class="govuk-service-navigation__link">
+              DEMO
+            </a>
+        </span>
+        <nav aria-label="Menu" class="govuk-service-navigation__wrapper">
+          <ul class="govuk-service-navigation__list" id="navigation" >
+              <li class="govuk-service-navigation__item">
+                  <a class="govuk-service-navigation__link" href="index.html">
+                AI harness guide
+                  </a>
+              </li>
+              <li class="govuk-service-navigation__item">
+                  <a class="govuk-service-navigation__link" href="https://github.com/craig-shenton/2027-Student-AI-Project">
+                GitHub repository
+                  </a>
+              </li>
+            </ul>
+        </nav>
+    </div>
+    </div>
+  </section>
+</header>
+      <div class="govuk-width-container">
+        <main class="govuk-main-wrapper" id="main-content">
+<div class="govuk-grid-row">
+  <nav class="govuk-grid-column-one-third" aria-label="Guide chapters">
+    <p class="govuk-heading-s">In this guide</p>
+    <ol class="govuk-list chapters">
+      <li><a class="govuk-link" href="index.html">Project overview</a></li>
+      <li><a class="govuk-link" href="gds.html">GDS and GOV.UK Frontend</a></li>
+      <li><a class="govuk-link" href="harness.html">What a harness does</a></li>
+      <li><a class="govuk-link" href="feature.html">Reuse in practice</a></li>
+      <li><a class="govuk-link" href="validation.html" aria-current="page">What to validate</a></li>
+      <li><a class="govuk-link" href="experiment.html">Student experiment</a></li>
+      <li><a class="govuk-link" href="setup.html">Set up the demo</a></li>
+      <li><a class="govuk-link" href="tools.html">Connect the tools</a></li>
+      <li><a class="govuk-link" href="checks.html">Run validation</a></li>
+      <li><a class="govuk-link" href="review.html">Review a PR</a></li>
+    </ol>
+  </nav>
+  <article class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">Part 5 of 10</span>
+    <h1 class="govuk-heading-xl">Checking behaviour and code reuse</h1>
+    <p class="govuk-body-l">A feature can work for users today and still create avoidable maintenance work. Reviewers need evidence about both the behaviour and the implementation.</p>
+<h2 class="govuk-heading-l">What the current harness can prove</h2>
+<table class="govuk-table"><thead class="govuk-table__head"><tr class="govuk-table__row"><th class="govuk-table__header" scope="col">Claim</th><th class="govuk-table__header" scope="col">How to check it</th></tr></thead><tbody class="govuk-table__body">
+<tr class="govuk-table__row"><th class="govuk-table__header" scope="row">The agent consulted the guidance</th><td class="govuk-table__cell">Inspect the completed MCP request and its response. Look for a decision in the change that follows that advice.</td></tr>
+<tr class="govuk-table__row"><th class="govuk-table__header" scope="row">The page reuses a maintained component</th><td class="govuk-table__cell">Follow the template import, including any aliases or wrapper macros, back to the installed package. This is a source review today.</td></tr>
+<tr class="govuk-table__row"><th class="govuk-table__header" scope="row">The journey still works</th><td class="govuk-table__cell">Read the HTTP and browser assertions and check that they reach the changed state. Extend them for new behaviour.</td></tr>
+<tr class="govuk-table__row"><th class="govuk-table__header" scope="row">The new code follows the architecture</th><td class="govuk-table__cell">Review the routes, templates and dependencies. Check for copied validation, business decisions in templates and extra frameworks. This is a human review today.</td></tr>
+<tr class="govuk-table__row"><th class="govuk-table__header" scope="row">The change reduces future work</th><td class="govuk-table__cell">Give the team a later maintenance task. Observe how many independent implementations must change and which defects return.</td></tr>
+</tbody></table>
+<h2 class="govuk-heading-l">A passing change that still needs review</h2>
+<p class="govuk-body">Suppose the agent adds a second address page for correspondence. It copies the existing address markup, adds a local postcode validator and creates a style override for the new page. A user successfully enters an address. The browser test passes. An automated accessibility scan reports no issues. The CSS is syntactically valid.</p>
+<p class="govuk-body">Now ask for a change to the postcode hint and error message across the service. If the two paths behave differently, the earlier duplication has a visible cost. A reviewer could have spotted it in the original diff by asking why the new page needed its own rendering and validation logic.</p>
+<h2 class="govuk-heading-l">How to review the source</h2>
+<ol class="govuk-list govuk-list--number"><li>Locate the existing implementation that is closest to the ticket. Compare the two paths side by side.</li><li>Trace the new component to its definition. A class name such as <code>govuk-input</code> can occur in both generated and hand-written markup.</li><li>Review new files and dependencies. For each, ask which requirement the current package or application could not satisfy.</li><li>Record any accepted exception, the reason for it and the check protecting its behaviour.</li></ol>
+<pre><code>git diff main...HEAD --stat
+git diff main...HEAD -- app/views app/routes
+git diff main...HEAD -- package.json</code></pre>
+<p class="govuk-body">Use these commands for committed changes on a feature branch. Check <code>git diff</code> and <code>git diff --cached</code> for work still in progress.</p>
+<h2 class="govuk-heading-l">Where automation ends today</h2>
+<p class="govuk-body">The current harness guides reuse through instructions and examples. It runs functional, accessibility and CSS checks. <strong>There is no automatic rule that verifies the origin of every component or prevents duplicated code.</strong> Stylelint can reject a disallowed colour. It cannot decide whether the entire stylesheet was unnecessary.</p>
+<p class="govuk-body">If repeated reviews uncover the same problem, a future student could prototype a focused source check. Include a direct macro call, an alias, a wrapper that delegates to the macro and a hand-written lookalike in the examples. Measure incorrect warnings as well as missed copies before using it to block a change.</p>
+<h2 class="govuk-heading-l">Validate the validator</h2>
+<p class="govuk-body">A check that always passes gives false confidence. Introduce one known defect at a time in an isolated copy or browser state. Predict the result before running the check. Keep examples of correct behaviour too, so that a rule which flags everything cannot appear successful.</p>
+<ol class="govuk-list govuk-list--number"><li>Run the ordinary accessibility scan and record the page states reached.</li><li>Use the <a class="govuk-link" href="checks.html">missing-label demonstration</a>. The app serves the same template, then the test removes the label from the first rendered document.</li><li>Confirm the failing rule identifies the telephone field. Record other findings separately. One removed label can cause several rule violations.</li><li>Run again with the demonstration disabled. If it still fails, investigate whether the page, environment or check has changed.</li></ol>
+<p class="govuk-body">A setup failure is a different observation. If Chromium never started, the run tells you nothing about the accessibility of the page. Report that coverage as unavailable. If the CSS scan found no project files, record no input. Neither result should inflate the number of checks passed.</p>
+<h2 class="govuk-heading-l">Who should judge ambiguous requirements?</h2>
+<p class="govuk-body">Take “one question per page”. A UK address can require five related inputs. A name, postcode and unrelated preferences might also occupy five fields. Counting inputs will give an unreliable answer. Write a short rubric that asks whether the answers serve one coherent purpose and whether the heading makes that purpose clear.</p>
+<p class="govuk-body">Two reviewers can score the same examples independently, then reconcile disagreements. If you later evaluate an AI reviewer, compare its decisions against those agreed examples and record the evidence it gives. This is a possible research extension. The current validation runner uses executable checks and leaves this judgement to people.</p>
+<h2 class="govuk-heading-l">Look for a weakened test</h2>
+<p class="govuk-body">A green PR can hide a deleted assertion, a narrower filename pattern or a test that never reaches its intended page. Compare the number and names of cases with the previous run. Ask why anything disappeared. Inspect changes to the shared test fixture as carefully as changes to the feature.</p>
+    <nav class="govuk-pagination govuk-pagination--block" aria-label="Pagination">
+  <div class="govuk-pagination__prev">
+    <a class="govuk-link govuk-pagination__link" href="feature.html" rel="prev">
+      <svg class="govuk-pagination__icon govuk-pagination__icon--prev" xmlns="http://www.w3.org/2000/svg" height="13" width="15" aria-hidden="true" focusable="false" viewBox="0 0 15 13">
+        <path d="m6.5938-0.0078125-6.7266 6.7266 6.7441 6.4062 1.377-1.449-4.1856-3.9768h12.896v-2h-12.984l4.2931-4.293-1.414-1.414z"></path>
+      </svg>
+      <span class="govuk-pagination__link-title">
+        Previous<span class="govuk-visually-hidden"> page</span>
+      </span>
+      <span class="govuk-visually-hidden">:</span>
+      <span class="govuk-pagination__link-label">Reuse in practice</span>
+    </a>
+  </div>
+  <div class="govuk-pagination__next">
+    <a class="govuk-link govuk-pagination__link" href="experiment.html" rel="next">
+      <svg class="govuk-pagination__icon govuk-pagination__icon--next" xmlns="http://www.w3.org/2000/svg" height="13" width="15" aria-hidden="true" focusable="false" viewBox="0 0 15 13">
+        <path d="m8.107-0.0078125-1.4136 1.414 4.2926 4.293h-12.986v2h12.896l-4.1855 3.9766 1.377 1.4492 6.7441-6.4062-6.7246-6.7266z"></path>
+      </svg>
+      <span class="govuk-pagination__link-title">
+        Next<span class="govuk-visually-hidden"> page</span>
+      </span>
+      <span class="govuk-visually-hidden">:</span>
+      <span class="govuk-pagination__link-label">Student experiment</span>
+    </a>
+  </div>
+</nav>
+  </article>
+</div>
+        </main>
+      </div>
+<footer class="govuk-template__footer guide-footer"><div class="govuk-width-container"><p class="govuk-body-s">Student AI project · Fictional service using <a class="govuk-link" href="https://design-system.service.gov.uk/">GOV.UK Frontend</a></p></div></footer>
+  </body>
+</html>

@@ -1,6 +1,6 @@
 # 012 · Add an automated accessibility check with axe-core
 
-**Status** Ready for review
+**Status** Delivered
 
 **Depends on** Playwright setup and telephone page merged in [PR #3](https://github.com/craig-shenton/2027-Student-AI-Project/pull/3)
 

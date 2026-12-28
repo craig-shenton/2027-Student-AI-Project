@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+  <head>
+    <meta charset="utf-8">
+    <title>Does reuse make later changes easier? – AI harness guide</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#1d70b8">
+<link rel="stylesheet" href="frontend.min.css">
+<link rel="stylesheet" href="guide.css">
+  </head>
+  <body class="govuk-template__body">
+        <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+<header>
+  <section aria-label="Service information"
+class="govuk-service-navigation govuk-service-navigation--inverse"
+data-module="govuk-service-navigation"
+>
+  <div class="govuk-width-container">
+    <div class="govuk-service-navigation__container">
+        <span class="govuk-service-navigation__service-name">
+            <a href="index.html" class="govuk-service-navigation__link">
+              DEMO
+            </a>
+        </span>
+        <nav aria-label="Menu" class="govuk-service-navigation__wrapper">
+          <ul class="govuk-service-navigation__list" id="navigation" >
+              <li class="govuk-service-navigation__item">
+                  <a class="govuk-service-navigation__link" href="index.html">
+                AI harness guide
+                  </a>
+              </li>
+              <li class="govuk-service-navigation__item">
+                  <a class="govuk-service-navigation__link" href="https://github.com/craig-shenton/2027-Student-AI-Project">
+                GitHub repository
+                  </a>
+              </li>
+            </ul>
+        </nav>
+    </div>
+    </div>
+  </section>
+</header>
+      <div class="govuk-width-container">
+        <main class="govuk-main-wrapper" id="main-content">
+<div class="govuk-grid-row">
+  <nav class="govuk-grid-column-one-third" aria-label="Guide chapters">
+    <p class="govuk-heading-s">In this guide</p>
+    <ol class="govuk-list chapters">
+      <li><a class="govuk-link" href="index.html">Project overview</a></li>
+      <li><a class="govuk-link" href="gds.html">GDS and GOV.UK Frontend</a></li>
+      <li><a class="govuk-link" href="harness.html">What a harness does</a></li>
+      <li><a class="govuk-link" href="feature.html">Reuse in practice</a></li>
+      <li><a class="govuk-link" href="validation.html">What to validate</a></li>
+      <li><a class="govuk-link" href="experiment.html" aria-current="page">Student experiment</a></li>
+      <li><a class="govuk-link" href="setup.html">Set up the demo</a></li>
+      <li><a class="govuk-link" href="tools.html">Connect the tools</a></li>
+      <li><a class="govuk-link" href="checks.html">Run validation</a></li>
+      <li><a class="govuk-link" href="review.html">Review a PR</a></li>
+    </ol>
+  </nav>
+  <article class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">Part 6 of 10</span>
+    <h1 class="govuk-heading-xl">Does reuse make later changes easier?</h1>
+    <p class="govuk-body-l">Test the harness by giving the agent a series of related tickets. The most revealing ticket comes later, when someone needs to change every page that uses the same pattern.</p>
+<h2 class="govuk-heading-l">Start with a prediction</h2>
+<p class="govuk-body">We expect agents with access to the project workflow to reuse more of GOV.UK Frontend and the service’s shared templates. If that matters, those agents should also leave fewer places to edit when a requirement changes. Measure both predictions. The first could be true even if the second is false.</p>
+<h2 class="govuk-heading-l">Give each team the same sequence</h2>
+<p class="govuk-body">Here is a proposed exercise for the starter service. Keep the result of each ticket as the starting point for the next one. Give the agent one ticket at a time.</p>
+<ol class="govuk-list govuk-list--number"><li><strong>Add a correspondence address.</strong> Let users choose whether to use their existing address or enter a different one. Display the chosen address at review.</li>
+<li><strong>Allow corrections.</strong> Let users change either address at review. If they chose to use their existing address, a correction to it should appear in both places. A separate correspondence address should stay independent.</li>
+<li><strong>Change the postcode guidance.</strong> Show the same new postcode example and missing-answer message wherever an address is collected. Check both pages with an empty postcode and with a valid one.</li></ol>
+<p class="govuk-body">Before running the exercise, agree the exact wording, acceptance examples and time limit. Keep an independent set of checks for scoring all attempts. Record an incomplete feature as incomplete, even if it contains very little custom code.</p>
+<h2 class="govuk-heading-l">Make the comparison fair</h2>
+<p class="govuk-body">Start with the exact same application commit for each condition. Keep the feature prompt, model version, time budget, common repository instructions and human assistance policy fixed. Start a fresh session and a fresh database for each run. Document any tools that are enabled globally, since they may give a control run access to guidance.</p>
+<table class="govuk-table"><thead class="govuk-table__head"><tr class="govuk-table__row"><th class="govuk-table__header" scope="col">Condition</th><th class="govuk-table__header" scope="col">What the agent receives</th></tr></thead><tbody class="govuk-table__body">
+<tr class="govuk-table__row"><th class="govuk-table__header" scope="row">A · Baseline</th><td class="govuk-table__cell">The starter app, ordinary development tools and feature ticket.</td></tr>
+<tr class="govuk-table__row"><th class="govuk-table__header" scope="row">B · Guidance</th><td class="govuk-table__cell">A plus the component skill, Design System connection and instructions for using installed fixtures.</td></tr>
+<tr class="govuk-table__row"><th class="govuk-table__header" scope="row">C · Feedback</th><td class="govuk-table__cell">B plus interactive browser inspection and repeatable checks that the agent can run during the task.</td></tr>
+</tbody></table>
+<p class="govuk-body">These are proposed conditions. The repository does not switch between them automatically. The starter already contains the frontend package, so local examples may be discoverable even in A. Record actual usage. If you want to isolate the value of one tool, change only that tool between runs.</p>
+<p class="govuk-body">Repeat the whole sequence from a clean starting point for each trial. Preserve earlier edits within a sequence. Simply comparing <code>starter</code> with <code>main</code> would change both the application and the support available to the agent.</p>
+<h2 class="govuk-heading-l">Measure reuse at two levels</h2>
+<p class="govuk-body">First list the places where an existing component fits the requirement. Agree how to count them before inspecting submissions. For example, count each address input once, including its label and error. Trace each one back to the implementation. A call through a shared template counts as reuse when it reaches the package macro.</p>
+<p class="govuk-body">Then ask whether the service reuses its own address definition. Two pages can each use official inputs and still duplicate all the field definitions and validation rules. The third ticket tests the cost of that duplication.</p>
+<pre><code>Illustrative review record for one attempt
+Suitable inputs delivered                   5 of 5
+Inputs rendered by GOV.UK Frontend          5 of 5
+Independent copies of the postcode rule     2
+New styles, scripts or dependencies         None
+First maintenance attempt                   1 of 2 pages updated
+Reviewer action                             Request a correction</code></pre>
+<p class="govuk-body">These figures illustrate a possible result. The team reused every input and still missed a page. Inspect the diff to find out why. A shared postcode rule might help, while each address still needs its own field IDs and saved values.</p>
+<h2 class="govuk-heading-l">Record the cost as well as the result</h2>
+<ul class="govuk-list govuk-list--bullet"><li>Save the first diff, the final diff, check results and review comments for each ticket. Record which guidance and tools the agent actually used.</li>
+<li>List new local components, CSS, JavaScript and dependencies. Ask which requirement each one meets and why the existing package could not meet it. Separate justified exceptions from avoidable copies.</li>
+<li>For the maintenance ticket, record independent places edited, missed cases, repair attempts and minutes spent by the reviewer. Include the time spent maintaining the harness itself.</li></ul>
+<h2 class="govuk-heading-l">Decide what the evidence supports</h2>
+<p class="govuk-body">Compare results across repeated trials. Report working journeys, reuse, review time and defects separately. A lower line count alone tells you little about debt. An extra test adds code and can make later changes safer.</p>
+<p class="govuk-body">If guidance improved reuse but made reviews slower, show both findings. If a tool was available but rarely called, investigate how the agent discovered it. Finish with a specific recommendation for the next trial and explain what evidence would change your mind.</p>
+    <nav class="govuk-pagination govuk-pagination--block" aria-label="Pagination">
+  <div class="govuk-pagination__prev">
+    <a class="govuk-link govuk-pagination__link" href="validation.html" rel="prev">
+      <svg class="govuk-pagination__icon govuk-pagination__icon--prev" xmlns="http://www.w3.org/2000/svg" height="13" width="15" aria-hidden="true" focusable="false" viewBox="0 0 15 13">
+        <path d="m6.5938-0.0078125-6.7266 6.7266 6.7441 6.4062 1.377-1.449-4.1856-3.9768h12.896v-2h-12.984l4.2931-4.293-1.414-1.414z"></path>
+      </svg>
+      <span class="govuk-pagination__link-title">
+        Previous<span class="govuk-visually-hidden"> page</span>
+      </span>
+      <span class="govuk-visually-hidden">:</span>
+      <span class="govuk-pagination__link-label">What to validate</span>
+    </a>
+  </div>
+  <div class="govuk-pagination__next">
+    <a class="govuk-link govuk-pagination__link" href="setup.html" rel="next">
+      <svg class="govuk-pagination__icon govuk-pagination__icon--next" xmlns="http://www.w3.org/2000/svg" height="13" width="15" aria-hidden="true" focusable="false" viewBox="0 0 15 13">
+        <path d="m8.107-0.0078125-1.4136 1.414 4.2926 4.293h-12.986v2h12.896l-4.1855 3.9766 1.377 1.4492 6.7441-6.4062-6.7246-6.7266z"></path>
+      </svg>
+      <span class="govuk-pagination__link-title">
+        Next<span class="govuk-visually-hidden"> page</span>
+      </span>
+      <span class="govuk-visually-hidden">:</span>
+      <span class="govuk-pagination__link-label">Set up the demo</span>
+    </a>
+  </div>
+</nav>
+  </article>
+</div>
+        </main>
+      </div>
+<footer class="govuk-template__footer guide-footer"><div class="govuk-width-container"><p class="govuk-body-s">Student AI project · Fictional service using <a class="govuk-link" href="https://design-system.service.gov.uk/">GOV.UK Frontend</a></p></div></footer>
+  </body>
+</html>

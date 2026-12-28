@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template">
+  <head>
+    <meta charset="utf-8">
+    <title>How government teams build consistent services – AI harness guide</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#1d70b8">
+<link rel="stylesheet" href="frontend.min.css">
+<link rel="stylesheet" href="guide.css">
+  </head>
+  <body class="govuk-template__body">
+        <a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+<header>
+  <section aria-label="Service information"
+class="govuk-service-navigation govuk-service-navigation--inverse"
+data-module="govuk-service-navigation"
+>
+  <div class="govuk-width-container">
+    <div class="govuk-service-navigation__container">
+        <span class="govuk-service-navigation__service-name">
+            <a href="index.html" class="govuk-service-navigation__link">
+              DEMO
+            </a>
+        </span>
+        <nav aria-label="Menu" class="govuk-service-navigation__wrapper">
+          <ul class="govuk-service-navigation__list" id="navigation" >
+              <li class="govuk-service-navigation__item">
+                  <a class="govuk-service-navigation__link" href="index.html">
+                AI harness guide
+                  </a>
+              </li>
+              <li class="govuk-service-navigation__item">
+                  <a class="govuk-service-navigation__link" href="https://github.com/craig-shenton/2027-Student-AI-Project">
+                GitHub repository
+                  </a>
+              </li>
+            </ul>
+        </nav>
+    </div>
+    </div>
+  </section>
+</header>
+      <div class="govuk-width-container">
+        <main class="govuk-main-wrapper" id="main-content">
+<div class="govuk-grid-row">
+  <nav class="govuk-grid-column-one-third" aria-label="Guide chapters">
+    <p class="govuk-heading-s">In this guide</p>
+    <ol class="govuk-list chapters">
+      <li><a class="govuk-link" href="index.html">Project overview</a></li>
+      <li><a class="govuk-link" href="gds.html" aria-current="page">GDS and GOV.UK Frontend</a></li>
+      <li><a class="govuk-link" href="harness.html">What a harness does</a></li>
+      <li><a class="govuk-link" href="feature.html">Reuse in practice</a></li>
+      <li><a class="govuk-link" href="validation.html">What to validate</a></li>
+      <li><a class="govuk-link" href="experiment.html">Student experiment</a></li>
+      <li><a class="govuk-link" href="setup.html">Set up the demo</a></li>
+      <li><a class="govuk-link" href="tools.html">Connect the tools</a></li>
+      <li><a class="govuk-link" href="checks.html">Run validation</a></li>
+      <li><a class="govuk-link" href="review.html">Review a PR</a></li>
+    </ol>
+  </nav>
+  <article class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">Part 2 of 10</span>
+    <h1 class="govuk-heading-xl">How government teams build consistent services</h1>
+    <p class="govuk-body-l">Imagine renewing a passport and then applying for a driving licence. Different teams run those services. As a user, you still want familiar ways to enter an address, fix a mistake and check your answers.</p>
+<h2 class="govuk-heading-l">Who is GDS?</h2>
+<p class="govuk-body">The <a class="govuk-link" href="https://www.gov.uk/government/organisations/government-digital-service/about">Government Digital Service (GDS)</a> is part of the UK government. It helps public sector teams build and improve digital services. Its work includes running GOV.UK, the website where people find government information and access services.</p>
+<p class="govuk-body">Individual service teams understand the particular task, such as deciding what information a passport application needs. They also face problems that other teams have already tackled. How should a form explain an error? How can someone check what they entered before sending it?</p>
+<h2 class="govuk-heading-l">Why government teams share their work</h2>
+<p class="govuk-body">The <a class="govuk-link" href="https://www.gov.uk/service-manual/service-standard">Service Standard</a> describes what makes a good government service. <a class="govuk-link" href="https://www.gov.uk/service-manual/service-standard/point-13-use-common-standards-components-patterns">Point 13</a> asks teams to use and contribute to common approaches. A team that has researched how people correct mistakes can share what it learnt. Other teams can build on that work and contribute improvements of their own.</p>
+<p class="govuk-body">For users, familiar controls make the next service easier to navigate. For developers, sharing the code means that several services can benefit from one fix when they update their software.</p>
+<h2 class="govuk-heading-l">What is the GOV.UK Design System?</h2>
+<p class="govuk-body">The <a class="govuk-link" href="https://design-system.service.gov.uk/">GOV.UK Design System</a> is a guide for people designing and building services. It brings together research, examples and advice from government teams. It organises them into three groups.</p>
+<ul class="govuk-list govuk-list--bullet"><li><strong>Styles</strong> cover the appearance of a page, such as the size of a heading and the space between paragraphs.</li>
+<li><strong>Components</strong> are reusable parts of a page, such as a button or a list of answers.</li>
+<li><strong>Patterns</strong> explain how to help someone complete a task. A pattern can combine several components and describe what happens when someone uses them.</li></ul>
+<h2 class="govuk-heading-l">What is GOV.UK Frontend?</h2>
+<p class="govuk-body">The front end is the part of a service that people see and interact with. <a class="govuk-link" href="https://frontend.design-system.service.gov.uk/">GOV.UK Frontend</a> is the name of the software package that supplies code for the Design System’s styles and components. Developers install it in their application so they can use the same implementation across many pages.</p>
+<h2 class="govuk-heading-l">Example: checking answers before submitting</h2>
+<p class="govuk-body">Suppose someone spots an old address just before sending a form. They need to correct it without typing all their other answers again. Here is how the demo helps them do that.</p>
+<figure><a class="govuk-link" href="images/review.png"><img src="images/review.png" alt="Check your answers with name, postal address, email, telephone number and Change links"></a><figcaption class="govuk-body-s">In the student demo, each row shows an answer and a link to change it. The person can correct a mistake before choosing Submit details.</figcaption></figure>
+<ol class="govuk-list govuk-list--number"><li><strong>Choose the pattern.</strong> The <a class="govuk-link" href="https://design-system.service.gov.uk/patterns/check-answers/">check answers pattern</a> explains when to offer a review step and how people should return after making a correction.</li>
+<li><strong>Choose the component.</strong> The <a class="govuk-link" href="https://design-system.service.gov.uk/components/summary-list/">summary list</a> pairs each question with its answer and can include a Change link.</li>
+<li><strong>Use the shared code.</strong> The demo uses Nunjucks, a tool that turns templates and data into web pages. Its <a class="govuk-link" href="../app/views/review.njk">review template</a> passes the answers to a reusable function called <code>govukSummaryList</code> from GOV.UK Frontend. That function builds the list.</li>
+<li><strong>Check the service’s own behaviour.</strong> The application decides which answers to show, where each link goes and how to save a correction. The team still needs to test that changing the address preserves the other answers.</li></ol>
+<h2 class="govuk-heading-l">Why this matters for an AI agent</h2>
+<p class="govuk-body">An agent could produce a convincing copy of this screen by writing every row and link itself. If the shared component later improves how a screen reader announces the links, the team would have to find and update its copies separately.</p>
+<p class="govuk-body">This fictional student project uses the government guidance as a practical example. We chose to use the package’s Nunjucks functions throughout the demo. That choice gives us a concrete question for code review. When an agent adds a new feature, does it build on the shared implementation or leave another version for the team to maintain?</p>
+    <nav class="govuk-pagination govuk-pagination--block" aria-label="Pagination">
+  <div class="govuk-pagination__prev">
+    <a class="govuk-link govuk-pagination__link" href="index.html" rel="prev">
+      <svg class="govuk-pagination__icon govuk-pagination__icon--prev" xmlns="http://www.w3.org/2000/svg" height="13" width="15" aria-hidden="true" focusable="false" viewBox="0 0 15 13">
+        <path d="m6.5938-0.0078125-6.7266 6.7266 6.7441 6.4062 1.377-1.449-4.1856-3.9768h12.896v-2h-12.984l4.2931-4.293-1.414-1.414z"></path>
+      </svg>
+      <span class="govuk-pagination__link-title">
+        Previous<span class="govuk-visually-hidden"> page</span>
+      </span>
+      <span class="govuk-visually-hidden">:</span>
+      <span class="govuk-pagination__link-label">Project overview</span>
+    </a>
+  </div>
+  <div class="govuk-pagination__next">
+    <a class="govuk-link govuk-pagination__link" href="harness.html" rel="next">
+      <svg class="govuk-pagination__icon govuk-pagination__icon--next" xmlns="http://www.w3.org/2000/svg" height="13" width="15" aria-hidden="true" focusable="false" viewBox="0 0 15 13">
+        <path d="m8.107-0.0078125-1.4136 1.414 4.2926 4.293h-12.986v2h12.896l-4.1855 3.9766 1.377 1.4492 6.7441-6.4062-6.7246-6.7266z"></path>
+      </svg>
+      <span class="govuk-pagination__link-title">
+        Next<span class="govuk-visually-hidden"> page</span>
+      </span>
+      <span class="govuk-visually-hidden">:</span>
+      <span class="govuk-pagination__link-label">What a harness does</span>
+    </a>
+  </div>
+</nav>
+  </article>
+</div>
+        </main>
+      </div>
+<footer class="govuk-template__footer guide-footer"><div class="govuk-width-container"><p class="govuk-body-s">Student AI project · Fictional service using <a class="govuk-link" href="https://design-system.service.gov.uk/">GOV.UK Frontend</a></p></div></footer>
+  </body>
+</html>
