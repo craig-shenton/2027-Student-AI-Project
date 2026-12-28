@@ -25,13 +25,23 @@ const questions = [
       { id: 'email', label: 'Email address', autocomplete: 'email', type: 'email', max: 254 },
     ],
   },
+  {
+    field: 'telephone', label: 'What is your telephone number? (optional)', summary: 'Telephone number',
+    hint: 'Add a number if you could be contacted by phone about these details. Use a fictional number.',
+    inputs: [
+      { id: 'telephone', label: 'Telephone number', autocomplete: 'tel', type: 'tel', max: 80, optional: true },
+    ],
+  },
 ];
 
 function validate(input, answer) {
-  if (!answer && !input.optional) return `Enter your ${input.label.toLowerCase()}`;
+  if (!answer) return input.optional ? undefined : `Enter your ${input.label.toLowerCase()}`;
   if (answer.length > input.max) return `Enter ${input.max} characters or fewer`;
   if (input.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(answer)) {
     return 'Enter an email address in the correct format, like name@example.com';
+  }
+  if (input.type === 'tel' && (!/^\+?[0-9 ()\p{Pd}]+$/u.test(answer) || answer.replace(/\D/g, '').length < 7)) {
+    return 'Enter a telephone number in the correct format';
   }
   if (input.id === 'postcode' && !/^(?:GIR0AA|[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2})$/i.test(answer.replace(/\s/g, ''))) {
     return 'Enter a UK postcode, like SW1A 1AA';
@@ -52,7 +62,7 @@ export default function index(database) {
   const start = database.prepare('INSERT INTO submissions (reference) VALUES (?)');
   const submit = database.prepare('UPDATE submissions SET submitted_at = ? WHERE reference = ? AND submitted_at IS NULL');
   const list = database.prepare(`
-    SELECT name, address, email, submitted_at
+    SELECT name, address, email, telephone, submitted_at
     FROM submissions
     WHERE submitted_at IS NOT NULL
     ORDER BY submitted_at DESC, id DESC

@@ -20,6 +20,9 @@ export function createApp(database) {
   app.get('/govuk-frontend.min.css', (_request, response) => {
     response.sendFile(fileURLToPath(new URL('./govuk-frontend.min.css', frontend)));
   });
+  app.get('/govuk-error-summary.mjs', (_request, response) => {
+    response.sendFile(fileURLToPath(new URL('./components/error-summary/error-summary.bundle.mjs', frontend)));
+  });
   app.use(express.urlencoded({ extended: false, limit: '8kb' }));
   app.use(index(database));
 

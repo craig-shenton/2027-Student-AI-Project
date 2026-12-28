@@ -19,7 +19,8 @@
     type: input.type,
     classes: input.classes,
     autocomplete: input.autocomplete,
-    spellcheck: false if input.type == "email" or input.id == "postcode",
+    spellcheck: false if input.type == "email" or input.type == "tel" or input.id == "postcode",
+    hint: { text: question.hint } if question.hint,
     errorMessage: errors[input.id]
   }) }}
 {% endmacro %}
@@ -44,4 +45,14 @@
       </form>
     </div>
   </div>
+{% endblock %}
+
+{% block bodyEnd %}
+  {% if errorList %}
+    <script type="module">
+      import { ErrorSummary } from '/govuk-error-summary.mjs';
+
+      new ErrorSummary(document.querySelector('[data-module="govuk-error-summary"]'));
+    </script>
+  {% endif %}
 {% endblock %}

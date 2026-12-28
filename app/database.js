@@ -13,6 +13,7 @@ export function openDatabase(path) {
       name TEXT,
       address TEXT,
       email TEXT,
+      telephone TEXT,
       details TEXT,
       submitted_at TEXT
     )
@@ -20,6 +21,9 @@ export function openDatabase(path) {
   const columns = database.prepare('PRAGMA table_info(submissions)').all();
   if (!columns.some(({ name }) => name === 'details')) {
     database.exec('ALTER TABLE submissions ADD COLUMN details TEXT');
+  }
+  if (!columns.some(({ name }) => name === 'telephone')) {
+    database.exec('ALTER TABLE submissions ADD COLUMN telephone TEXT');
   }
   return database;
 }

@@ -63,7 +63,9 @@ test('a submission can be corrected, reviewed, saved once and read after a resta
     assert.match(errors, /govuk-error-summary/);
     assert.match(errors, /govuk-error-message/);
     assert.match(errors, /value="invalid-address"/);
-    await expectRedirect('/email', { email: 'person@example.com' }, '/review');
+    await expectRedirect('/email', { email: 'person@example.com' }, '/telephone');
+    await expectRedirect('/submit', {}, '/telephone');
+    await expectRedirect('/telephone', { telephone: '' }, '/review');
   }
 
   try {
@@ -73,7 +75,9 @@ test('a submission can be corrected, reviewed, saved once and read after a resta
 
     const review = await request('/review');
     assert.equal(review.status, 200);
-    assert.match(await review.text(), /10 Example Road<br>Test Town/);
+    const answers = await review.text();
+    assert.match(answers, /10 Example Road<br>Test Town/);
+    assert.match(answers, /Not provided/);
     await expectRedirect('/name', { firstName: '<Updated>', lastName: 'Person' }, '/review');
     assert.match(await (await request('/review')).text(), /&lt;Updated&gt; Person/);
 
