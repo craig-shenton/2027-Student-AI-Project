@@ -1,0 +1,17 @@
+{% extends "layout.njk" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% block pageTitle %}Submit your details{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-xl">Submit your details</h1>
+      <p class="govuk-body">This is a local demo. Use fictional details, as saved submissions are visible to anyone using the demo.</p>
+      <form method="post" action="/start">
+        {{ govukButton({ text: "Start" }) }}
+      </form>
+      <p class="govuk-body"><a class="govuk-link" href="/submissions">View submissions</a></p>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "layout.njk" %}
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/table/macro.njk" import govukTable %}
+
+{% block pageTitle %}Submissions{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Home", href: "/" }) }}
+{% endblock %}
+
+{% block content %}
+  <h1 class="govuk-heading-xl">Submissions</h1>
+  {% if submissions.length %}
+    {% set rows = [] %}
+    {% for submission in submissions %}
+      {% set address %}{% for line in submission.address.split("\n") %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}{% endset %}
+      {% set time %}<time datetime="{{ submission.submitted_at }}">{{ submission.submitted_at | replace("T", " ") | truncate(19, true, "") }}</time>{% endset %}
+      {% set unused = rows.push([
+        { text: submission.name },
+        { html: address },
+        { text: submission.email },
+        { html: time }
+      ]) %}
+    {% endfor %}
+    {{ govukTable({
+      firstCellIsHeader: true,
+      head: [{ text: "Name" }, { text: "Postal address" }, { text: "Email" }, { text: "Submitted (UTC)" }],
+      rows: rows
+    }) }}
+  {% else %}
+    <p class="govuk-body">There are no submissions yet.</p>
+  {% endif %}
+{% endblock %}

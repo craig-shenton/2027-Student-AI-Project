@@ -1,0 +1,22 @@
+{% extends "layout.njk" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+
+{% block pageTitle %}Check your answers{% endblock %}
+
+{% block content %}
+  <h1 class="govuk-heading-xl">Check your answers</h1>
+  {% set rows = [] %}
+  {% for question in questions %}
+    {% set answer %}{% for line in draft[question.field].split("\n") %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}{% endset %}
+    {% set unused = rows.push({
+      key: { text: question.summary },
+      value: { html: answer },
+      actions: { items: [{ href: "/" + question.field, text: "Change", visuallyHiddenText: question.summary | lower }] }
+    }) %}
+  {% endfor %}
+  {{ govukSummaryList({ rows: rows }) }}
+  <form method="post" action="/submit">
+    {{ govukButton({ text: "Submit details" }) }}
+  </form>
+{% endblock %}

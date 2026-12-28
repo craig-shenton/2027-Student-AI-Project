@@ -1,0 +1,23 @@
+# GOV.UK agent harness starter
+
+Build a small fictional details submission service, then use it to test how project instructions, GOV.UK Design System guidance and automated checks affect coding-agent changes. Use synthetic data throughout.
+
+The application uses Express, Nunjucks and GOV.UK Frontend. Put application code in `app/`, route handlers in `app/routes/`, templates in `app/views/` and automated checks in `tests/`.
+
+## Run locally
+
+Use Node.js 24 or later.
+
+```sh
+npm ci
+npm test
+npm start
+```
+
+Open [the introduction page](http://127.0.0.1:3000/). The app stores drafts and submissions in `data/submissions.sqlite` using Node's built-in SQLite module. Saved submissions are visible on the local submissions page. Use fictional details only.
+
+## Student project
+
+This starter collects a first and last name, UK postal address and email on separate pages. Users can review and edit their answers before submitting. Successful submissions receive a confirmation number and appear in the submissions list with a UTC timestamp.
+
+Use the same starter revision for each agent run. Build the harness separately, then compare how an agent implements the same new feature with and without the harness. Keep the scoring rubric outside the agent's checkout.

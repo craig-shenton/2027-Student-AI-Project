@@ -1,0 +1,10 @@
+{% extends "layout.njk" %}
+{% from "govuk/components/panel/macro.njk" import govukPanel %}
+
+{% block pageTitle %}Details submitted{% endblock %}
+
+{% block content %}
+  {{ govukPanel({ titleText: "Details submitted", text: "Submission number " + submission.id }) }}
+  <p class="govuk-body"><a class="govuk-link" href="/submissions">View submissions</a></p>
+  <p class="govuk-body"><a class="govuk-link" href="/">Start another submission</a></p>
+{% endblock %}
