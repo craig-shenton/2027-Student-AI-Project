@@ -14,6 +14,13 @@ async function checkAccessibility(page, state) {
   for (const { rule, targets } of findings) {
     console.log(`  ${rule}: ${JSON.stringify(targets)}`);
   }
+  await test.info().attach('axe-' + state, {
+    body: JSON.stringify({ url, state, findings }, null, 2),
+    contentType: 'application/json',
+  });
+  if (findings.length) {
+    await test.info().attach(state, { body: await page.screenshot(), contentType: 'image/png' });
+  }
   expect.soft(findings, `Accessibility violations on ${state} (${url})`).toEqual([]);
 }
 

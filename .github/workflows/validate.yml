@@ -1,0 +1,49 @@
+name: Feature review
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: feature-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  validation:
+    name: Feature validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Record revisions
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          echo "PR head \`$HEAD_SHA\` · checkout \`$(git rev-parse HEAD)\`" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.14.0'
+      - run: npm ci
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: npm run validate
+      - name: Publish browser reports and results
+        if: always()
+        id: evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: feature-review-${{ github.event.pull_request.head.sha }}
+          retention-days: 7
+          path: |
+            playwright-report/
+            test-results/validation/results.json
+      - name: Link evidence
+        if: always()
+        env:
+          ARTIFACT: ${{ steps.evidence.outputs.artifact-url }}
+        run: |
+          if [ -n "$ARTIFACT" ]; then
+            echo "[Download review evidence]($ARTIFACT)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Evidence unavailable. Check the setup and validation logs." >> "$GITHUB_STEP_SUMMARY"
+          fi
