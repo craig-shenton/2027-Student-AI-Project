@@ -10,7 +10,7 @@ const server = spawn(process.execPath, [
   '--executable-path', chromium.executablePath(),
   '--headless',
   '--isolated',
-  '--allowed-origins', 'http://127.0.0.1:3000',
+  '--allowed-origins', 'http://127.0.0.1:3000;http://127.0.0.1:3107',
 ], { stdio: 'inherit' });
 
 for (const signal of ['SIGINT', 'SIGTERM']) {

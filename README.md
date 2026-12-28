@@ -1,4 +1,6 @@
-# GOV.UK agent harness starter
+# GOV.UK agent harness
+
+Use [starter](https://github.com/craig-shenton/2027-Student-AI-Project/tree/starter) for the original exercise. The main branch includes the telephone page and worked harness. See [feature review](docs/feature-review.md) for setup, isolated inspection and PR evidence. Run `npm run validate` for all checks.
 
 Build a small fictional details submission service, then use it to test how project instructions, GOV.UK Design System guidance and automated checks affect coding-agent changes. Use synthetic data throughout.
 
@@ -18,7 +20,7 @@ Open [the introduction page](http://127.0.0.1:3000/). The app stores drafts and 
 
 ## Student project
 
-This starter collects a first and last name, UK postal address and email on separate pages. Users can review and edit their answers before submitting. Successful submissions receive a confirmation number and appear in the submissions list with a UTC timestamp.
+This example collects a first and last name, UK postal address, email and optional telephone number on separate pages. Users can review and edit their answers before submitting. Successful submissions receive a confirmation number and appear in the submissions list with a UTC timestamp.
 
 Use the same starter revision for each agent run. Build the harness separately, then compare how an agent implements the same new feature with and without the harness. Keep the scoring rubric outside the agent's checkout.
 
